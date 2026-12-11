@@ -317,7 +317,7 @@ describe('S2-B — Testes Automatizados de Segurança e Autorização', () => {
     const adminColAccess = engine.evaluateArbitraryCollection('settings', 'read', adminAuth);
     assert.strictEqual(adminColAccess.allowed, false, 'Coleções não autorizadas devem ser bloqueadas para admin');
 
-    const userColAccess = engine.evaluateArbitraryCollection('finance', 'write', userAuth);
+    const userColAccess = engine.evaluateArbitraryCollection('finance', 'create', userAuth);
     assert.strictEqual(userColAccess.allowed, false, 'Coleções não autorizadas devem ser bloqueadas para usuários');
 
     const anonColAccess = engine.evaluateArbitraryCollection('internal_logs', 'read', null);

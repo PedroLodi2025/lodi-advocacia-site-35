@@ -246,9 +246,9 @@ ser tratada como pública. Nenhuma senha real é reproduzida nesta documentaçã
    de publicação; todos os documentos da coleção são tratados como públicos. Esta premissa é
    **condicionada à homologação de produção**: se for identificado qualquer documento que não
    deva ser público, as regras deverão receber filtro de leitura adicional antes da publicação.
-5. **Versão estática legada (`static/`)** — usa modelo camelCase próprio (`imageUrl`,
-   `buttonText`, `createdAt`) incompatível com o modelo canônico e com as regras atuais. Não deve
-   ser publicada junto com o ruleset da S2-B; consolidação/remoção pertence à S2-C.
+5. **Versão estática legada (`static/`)** — usava modelo camelCase próprio (`imageUrl`,
+   `buttonText`, `createdAt`) incompatível com o modelo canônico e com as regras atuais.
+   **Removida na S2-C** (ver docs/S2-C-arquitetura-estatica.md); recuperável pelo histórico Git.
 6. **Frontend não é barreira de segurança** — a autorização efetiva de escrita é garantida pelas
    regras do Firestore; a interface apenas reflete o estado confirmado.
 ---

@@ -1,0 +1,3 @@
+# Cloudflare Pages — fallback SPA
+# Garante que /admin e /auth (e qualquer rota) funcionem em acesso direto ou recarregamento.
+/* /index.html 200

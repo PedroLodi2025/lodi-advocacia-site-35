@@ -1,141 +1,114 @@
-# Lodi Advocacia - Legal Website
+# Lodi Advocacia — Site institucional
 
-Um site profissional para o escritório de advocacia Lodi Advocacia, desenvolvido com tecnologias modernas.
+Site institucional do escritório **Lodi Advocacia**, construído como aplicação
+**frontend estática** com React, TypeScript, Vite e Firebase.
 
-## 🚀 Tecnologias
+> A arquitetura foi consolidada na etapa **S2-C**: não há servidor Node.js, banco relacional
+> nem API própria em produção. Autenticação e dados são providos pelo Firebase
+> (Authentication + Firestore), protegidos por regras de segurança versionadas.
 
-- **Frontend**: React + TypeScript + Wouter (routing)
-- **Backend**: Express.js + Session-based Authentication
-- **Database**: PostgreSQL com Drizzle ORM (atualmente usando storage em memória para desenvolvimento)
-- **Styling**: Tailwind CSS + Shadcn/UI components
-- **Upload**: Multer para upload de imagens
+## Tecnologias
 
-## 📁 Estrutura do Projeto
+- **Frontend**: React 18 + TypeScript + Vite 5
+- **Roteamento**: Wouter (SPA)
+- **Estilo**: Tailwind CSS + Shadcn/UI (Radix UI)
+- **Backend de dados**: Firebase Authentication + Cloud Firestore
+- **Segurança**: `firestore.rules` (fail-closed), autorização administrativa por perfil protegido
+- **Testes**: Node.js test runner + jsdom + `@firebase/rules-unit-testing` (Firebase Emulator)
+
+## Estrutura
 
 ```
-├── client/                 # Frontend React
-│   ├── src/
-│   │   ├── components/     # Componentes React
-│   │   ├── pages/          # Páginas da aplicação
-│   │   ├── hooks/          # Hooks customizados
-│   │   └── lib/           # Utilitários
-├── server/                 # Backend Express
-│   ├── routes.ts          # Rotas da API
-│   ├── storage.ts         # Sistema de armazenamento
-│   └── index.ts           # Servidor principal
-├── shared/                 # Tipos compartilhados
-│   └── schema.ts          # Schemas Drizzle + Zod
-└── public/                # Arquivos estáticos
-    └── uploads/           # Imagens enviadas
+├── client/                     # Aplicação frontend
+│   ├── index.html              # Entrada HTML (Vite)
+│   ├── public/                 # Ativos públicos (_redirects, logos, favicon, robots.txt)
+│   └── src/
+│       ├── components/         # Seções institucionais e UI (Shadcn/UI)
+│       ├── hooks/              # useAuth (sessão e autorização fail-closed), use-toast
+│       ├── lib/                # firebase, articles (Firestore), authConfig, utils
+│       ├── pages/              # Index, Auth (/auth), AdminPanel (/admin), NotFound
+│       ├── App.tsx             # Rotas e provedores
+│       └── main.tsx            # Bootstrap React
+├── attached_assets/            # Logotipo institucional usado pelo Header
+├── docs/                       # Documentação técnica (segurança e arquitetura)
+├── scripts/test-rules.sh       # Execução dos testes no Firebase Emulator
+├── tests/                      # Suítes automatizadas
+├── firestore.rules             # Regras de segurança do Firestore (fonte oficial)
+├── firebase.json / .firebaserc # Configuração do Firebase Emulator (projeto demo)
+├── vite.config.ts              # root: client/ · build: dist/public
+└── tsconfig.json
 ```
 
-## 🔧 Funcionalidades
+## Funcionalidades
 
-### Site Público
-- **Página inicial** com informações do escritório
-- **Seções de serviços** com links para sites especializados
-- **Área de contato** com informações de contato
-- **Design responsivo** com modo escuro/claro
-- **Menu de navegação** com submenus hover
+### Site público
+- Página inicial com apresentação, experiência, áreas de atuação e contato
+- Vídeo institucional incorporado
+- Artigos jurídicos carregados do Firestore (leitura pública)
+- Formulário de contato via **Formspree**
+- Assistente online (**Chatvolt**) e contato por **WhatsApp**
+- Design responsivo com tema escuro/claro
 
-### Painel Administrativo
-- **Autenticação segura** baseada em sessões
-- **Gerenciamento de artigos** (CRUD completo)
-- **Upload de imagens** para artigos
-- **Categorização** por área do direito
-- **Interface intuitiva** com Shadcn/UI
+### Painel administrativo (`/auth` → `/admin`)
+- Login com Firebase Authentication (somente administradores autorizados)
+- Autorização fail-closed: exige perfil `/users/{uid}` com `role: "admin"`
+- CRUD de artigos (criação, edição e exclusão) validado pelas regras do Firestore
+- Encerramento de sessão revoga imediatamente o acesso administrativo
 
-## 🏗️ Arquitetura
+## Comandos
 
-### Autenticação
-- Sistema baseado em sessões Express
-- Middleware de autenticação para rotas protegidas
-- Controle de acesso apenas para administradores
+Requisitos: **Node.js 22 LTS** (ver `.nvmrc`) e npm.
 
-### Storage
-- Implementação flexível com interface `IStorage`
-- Atualmente usando `MemStorage` para desenvolvimento
-- Fácil migração para `DatabaseStorage` em produção
+```bash
+npm ci                 # instalação reproduzível (lockfile)
+npm run dev            # servidor de desenvolvimento (Vite, porta 5173)
+npm run build          # build estático em dist/public
+npm run preview        # pré-visualização do build (porta 4173)
+npm run check          # verificação TypeScript
+npm test               # testes determinísticos + autenticação + arquitetura
+npm run test:rules     # testes das regras no Firebase Emulator (requer OpenJDK 21)
+```
 
-### API Endpoints
-- `POST /api/auth/signin` - Login de administrador
-- `POST /api/auth/signout` - Logout
-- `GET /api/auth/me` - Verificação de sessão
-- `GET /api/articles` - Listar artigos
-- `POST /api/articles` - Criar artigo (com upload)
-- `PUT /api/articles/:id` - Atualizar artigo
-- `DELETE /api/articles/:id` - Excluir artigo
+Detalhes do ambiente de testes (Node 22 via nvm e OpenJDK 21 isolado) em
+[`docs/S2-B-FIX-seguranca.md`](docs/S2-B-FIX-seguranca.md).
 
-## 🚀 Como Executar
+## Firebase
 
-### Pré-requisitos
-- Node.js 20+
-- npm ou yarn
+A configuração pública do SDK está em [`client/src/lib/firebase.ts`](client/src/lib/firebase.ts)
+(a `apiKey` do SDK web é uma configuração pública; a proteção real está nas regras e no Auth).
 
-### Instalação
-1. Clone o repositório
-2. Instale as dependências: `npm install`
-3. Execute o servidor de desenvolvimento: `npm run dev`
-4. Acesse: `http://localhost:5000`
+- **Regras de segurança**: [`firestore.rules`](firestore.rules) — fonte única.
+- **Provisionamento do administrador**: exclusivamente no Firebase Console
+  (Authentication + documento `/users/{uid}` com `role: "admin"`).
+- **Procedimento de publicação, teste pós-publicação e contingência restritiva**:
+  [`docs/S2-B-FIX-seguranca.md`](docs/S2-B-FIX-seguranca.md).
 
-### Acesso Administrativo
-- **Autenticação**: Restrita a administradores autorizados via Firebase Authentication. Credenciais gerenciadas diretamente pelo proprietário no Firebase Console.
+> As regras remotas **não** são publicadas por este repositório; a publicação é uma operação
+> reservada ao proprietário no Firebase Console.
 
-## 📝 Desenvolvimento
+## Deploy (Cloudflare Pages)
 
-### Scripts Disponíveis
-- `npm run dev` - Servidor de desenvolvimento
-- `npm run build` - Build para produção
-- `npm run start` - Servidor de produção
-- `npm run check` - Verificação TypeScript
-- `npm run db:push` - Push schema para banco
+- **Build command**: `npm run build`
+- **Output directory**: `dist/public`
+- **SPA fallback**: [`client/public/_redirects`](client/public/_redirects) (`/* /index.html 200`),
+  garantindo `/admin` e `/auth` em acesso direto ou recarregamento.
 
-### Categorias de Artigos
-- Direito Civil
-- Direito Bancário
-- Direito do Trabalho
-- Direito de Família
-- Direito do Consumidor
-- Direito Empresarial
+Procedimento completo e configuração prevista em
+[`docs/S2-C-arquitetura-estatica.md`](docs/S2-C-arquitetura-estatica.md).
 
-## 🔒 Segurança
+## Segurança
 
-- Validação de dados com Zod
-- Hash de senhas com bcrypt
-- Sanitização de uploads de arquivo
-- Sessões seguras com Express Session
-- Middleware de autenticação em rotas protegidas
+- Autorização administrativa baseada em UID + perfil protegido (`firestore.rules`)
+- Nenhum cliente do Firebase pode escrever na coleção `users`
+- Leitura pública restrita à coleção `articles`; todo o restante é negado por padrão
+- Nenhuma credencial administrativa é versionada neste repositório
 
-## 🎨 Design
+## Categorias de artigos
 
-- Design responsivo mobile-first
-- Tema escuro/claro automático
-- Componentes Shadcn/UI consistentes
-- Animações suaves com Framer Motion
-- Tipografia profissional
+Direito Civil · Direito Bancário · Direito do Trabalho · Direito de Família ·
+Direito do Consumidor · Direito Empresarial
 
-## 📱 Responsividade
+## Contato
 
-- **Desktop**: Layout completo com menu horizontal
-- **Mobile**: Menu colapsível com navigation drawer
-- **Tablet**: Layout adaptativo
-- **Todos os dispositivos**: Touch-friendly interface
-
-## 🚀 Deploy
-
-O projeto está configurado para deploy fácil no Replit:
-1. Push para repositório GitHub
-2. Deploy automático via Replit Deployments
-3. Configurar variáveis de ambiente em produção
-4. Migrar para banco PostgreSQL real
-
-## 📞 Contato
-
-**Dr. Pedro H.M. Lodi**
-- **OAB/SP**: 210.428
-- **Email**: pedro.lodi.adv@gmail.com
-- **Áreas de Atuação**: Direito Civil, Bancário, Trabalhista, Família, Consumidor, Empresarial
-
----
-
-Desenvolvido com ❤️ para Lodi Advocacia
+**Dr. Pedro H. M. Lodi** — OAB/SP 210.428
+Áreas de atuação: Direito Civil, Bancário, Trabalhista, Família, Consumidor e Empresarial.
