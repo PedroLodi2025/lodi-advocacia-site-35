@@ -22,25 +22,41 @@ document.addEventListener('DOMContentLoaded', async () => {
     await waitForFirebase();
     db = window.db;
     
-    // Import Firebase Auth functions
-    const { onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
+    // Import Firebase Auth and Firestore functions
+    const { onAuthStateChanged, signOut } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
+    const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
     
-    // Monitor auth state
-    onAuthStateChanged(window.auth, (user) => {
-        currentUser = user;
+    // Monitor auth state with fail-closed check
+    onAuthStateChanged(window.auth, async (user) => {
         if (!user) {
             window.location.href = 'index.html';
             return;
         }
-        
-        // Update UI with user info
-        const userEmailElement = document.getElementById('userEmail');
-        if (userEmailElement) {
-            userEmailElement.textContent = user.email;
+
+        try {
+            const userDoc = await getDoc(doc(db, 'users', user.uid));
+            if (!userDoc.exists() || userDoc.data()?.role !== 'admin') {
+                console.warn('Acesso não autorizado ao painel administrativo.');
+                await signOut(window.auth);
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentUser = user;
+
+            // Update UI with user info
+            const userEmailElement = document.getElementById('userEmail');
+            if (userEmailElement) {
+                userEmailElement.textContent = user.email;
+            }
+
+            // Load articles
+            loadArticlesForAdmin();
+        } catch (err) {
+            console.error('Falha na verificação de permissões:', err);
+            await signOut(window.auth);
+            window.location.href = 'index.html';
         }
-        
-        // Load articles
-        loadArticlesForAdmin();
     });
     
     // Setup form handlers

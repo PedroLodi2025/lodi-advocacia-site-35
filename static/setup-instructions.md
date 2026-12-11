@@ -27,25 +27,18 @@
 3. Habilite **Email/Password**
 4. Em **Users**, adicione:
    - Email: `pedro.lodi.adv@gmail.com`
-   - Senha: `ph230570` (ou sua preferência)
+   - Senha: [Defina uma senha forte no Firebase Console]
 
 ### 4. Configurar Firestore Database
 1. Vá em **Firestore Database** → **Create database**
 2. Escolha **Start in production mode**
 3. Selecione localização: `southamerica-east1`
-4. Configure as regras de segurança:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /articles/{document} {
-      allow read: if true;
-      allow write: if request.auth != null;
-    }
-  }
-}
-```
+4. **Não publique regras manuais.** A única fonte autorizada é o arquivo
+   [`/firestore.rules`](../firestore.rules) (regras validadas no Firebase Emulator Suite).
+   Cole o conteúdo desse arquivo em **Firestore Database** → **Rules** e clique em **Publish**.
+   O procedimento completo (provisionamento do administrador, validação pós-publicação e
+   contingência restritiva) está em [docs/S2-B-FIX-seguranca.md](../docs/S2-B-FIX-seguranca.md).
+   **Nunca** publique regras permissivas de emergência.
 
 ### 5. Upload para Hostinger
 1. Faça upload de todos os arquivos da pasta `static/` para `public_html`

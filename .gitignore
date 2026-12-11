@@ -112,3 +112,10 @@ public/uploads/
 
 # Progress tracker (internal use)
 .local/state/replit/agent/progress_tracker.md
+# Firebase Emulator Suite artifacts
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log

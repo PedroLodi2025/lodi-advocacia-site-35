@@ -1,21 +1,15 @@
 # Lodi Advocacia - Site Estático
 
-Este é o site estático da Lodi Advocacia, adaptado para hospedagem na Hostinger com Firebase para autenticação e banco de dados.
+Este diretório contém uma implementação estática legada da Lodi Advocacia, mantida para
+referência. **A aplicação oficial é a React + Vite em `client/`.**
 
-## Estrutura do Projeto
-
-```
-static/
-├── index.html          # Página principal
-├── admin.html          # Painel administrativo
-├── styles.css          # Estilos customizados
-├── firebase-config.js  # Configuração do Firebase
-├── auth.js            # Autenticação
-├── articles.js        # Gerenciamento de artigos (página principal)
-├── admin.js           # Funcionalidades do painel admin
-├── main.js            # Funcionalidades gerais
-└── README.md          # Este arquivo
-```
+> ⚠ **Aviso de compatibilidade (S2-B):** esta versão estática utiliza um modelo de dados
+> próprio em camelCase (`imageUrl`, `buttonText`, `createdAt`, `updatedAt`) e grava `url: null`.
+> Esse formato **não é aceito** pelas regras de segurança atuais de
+> [`/firestore.rules`](../../firestore.rules), que exigem o modelo canônico (`image_url`,
+> `button_text`, `created_at`, `updated_at`) e URLs `https` ou vazias.
+> Portanto, **não publique esta pasta com o ruleset da S2-B**. A consolidação/remoção desta
+> versão legada pertence à etapa S2-C.
 
 ## Configuração do Firebase
 
@@ -23,8 +17,7 @@ static/
 
 1. Acesse [Firebase Console](https://console.firebase.google.com/)
 2. Clique em "Criar projeto"
-3. Nomeie o projeto (ex: "lodi-advocacia")
-4. Complete a configuração
+3. Nomeie o projeto
 
 ### 2. Configurar Authentication
 
@@ -32,8 +25,8 @@ static/
 2. Clique na aba **Sign-in method**
 3. Habilite **Email/Password**
 4. Na aba **Users**, adicione um usuário administrativo:
-   - Email: pedro.lodi.adv@gmail.com
-   - Senha: [sua senha escolhida]
+   - Email: [e-mail do administrador]
+   - Senha: [senha forte — nunca versionar]
 
 ### 3. Configurar Firestore Database
 
@@ -44,20 +37,11 @@ static/
 
 ### 4. Configurar Regras de Segurança
 
-Na aba **Regras** do Firestore, substitua pelas seguintes regras:
+**Não utilize regras permissivas.** A única fonte autorizada de regras é
+[`/firestore.rules`](../../firestore.rules), validada no Firebase Emulator Suite.
 
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Artigos: leitura pública, escrita apenas para usuários autenticados
-    match /articles/{document} {
-      allow read: if true;
-      allow write: if request.auth != null;
-    }
-  }
-}
-```
+O procedimento de publicação, provisionamento do administrador e contingência restritiva está
+descrito em [docs/S2-B-FIX-seguranca.md](../../docs/S2-B-FIX-seguranca.md).
 
 ### 5. Obter Configuração do Projeto
 
@@ -69,7 +53,7 @@ service cloud.firestore {
 
 ### 6. Atualizar firebase-config.js
 
-Substitua os valores em `firebase-config.js`:
+Substitua os valores em `firebase-config.js` pela configuração do seu próprio projeto:
 
 ```javascript
 const firebaseConfig = {
@@ -82,26 +66,9 @@ const firebaseConfig = {
 };
 ```
 
-## Hospedagem na Hostinger
+> A `apiKey` do SDK web é uma configuração pública. Ela não substitui as regras de segurança.
 
-### 1. Preparar Arquivos
-
-- Faça upload de todos os arquivos da pasta `static/` para o diretório `public_html` da Hostinger
-- Certifique-se de que `index.html` está no diretório raiz
-
-### 2. Configurar Domínio
-
-- O site será acessível através do seu domínio principal
-- O painel admin estará em `seudominio.com/admin.html`
-
-### 3. Testar Funcionalidades
-
-1. **Página Principal**: Verifique se carrega corretamente
-2. **Login Admin**: Teste o login com as credenciais configuradas
-3. **Artigos**: Teste adicionar, editar e excluir artigos
-4. **Responsividade**: Verifique em dispositivos móveis
-
-## Funcionalidades
+## Funcionalidades (versão legada)
 
 ### Página Principal (index.html)
 - Hero section com informações da advocacia
@@ -113,22 +80,13 @@ const firebaseConfig = {
 
 ### Painel Administrativo (admin.html)
 - Login obrigatório via Firebase Auth
-- Adicionar novos artigos (máximo 4)
+- Adicionar artigos (máximo 4)
 - Editar artigos existentes
 - Excluir artigos
 - Limite de 20 linhas por descrição
 - **APENAS URLs de imagens externas** (sem upload local)
 - Preview automático de imagens
 - Validação de formato de imagem (JPG, PNG, WebP, GIF, SVG)
-
-### Artigos
-- Máximo de 4 artigos simultâneos
-- Novos artigos substituem os mais antigos automaticamente
-- Categorias pré-definidas
-- **Imagem obrigatória via URL externa**
-- URLs opcionais para "Saiba mais"
-- Formatação automática de imagens (proporção 16:9)
-- Fallback elegante para imagens quebradas
 
 ## Categorias Disponíveis
 
@@ -141,27 +99,19 @@ const firebaseConfig = {
 
 ## Segurança
 
-- Autenticação obrigatória para acesso administrativo
-- Regras de Firestore restringem escrita apenas para usuários autenticados
-- Validação de dados no frontend
-- Sanitização de URLs
+- Autorização administrativa fail-closed (perfil em `/users/{uid}` com `role: "admin"`)
+- Leitura pública restrita à coleção `articles`
+- Escrita de artigos exclusiva para administradores confirmados pelas regras do Firestore
+- Nenhuma escrita de perfis permitida a clientes do Firebase
+- Nenhuma credencial versionada
 
 ## Suporte
 
 Para dúvidas ou problemas:
 1. Verifique se o Firebase foi configurado corretamente
 2. Confirme se as regras do Firestore estão aplicadas
-3. Teste a conectividade com a internet
-4. Verifique o console do navegador para erros
-
-## Atualizações
-
-Para atualizar o site:
-1. Modifique os arquivos necessários
-2. Faça upload dos arquivos alterados via FTP/cPanel da Hostinger
-3. Limpe o cache do navegador se necessário
+3. Verifique o console do navegador para erros
 
 ---
 
 **Desenvolvido para Lodi Advocacia**
-*Site estático otimizado para Hostinger com Firebase*

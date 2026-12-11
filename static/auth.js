@@ -23,8 +23,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await waitForFirebase();
     
-    // Import Firebase Auth functions
+    // Import Firebase Auth and Firestore functions
     const { signInWithEmailAndPassword: signInFn, signOut: signOutFn, onAuthStateChanged: onAuthFn } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
+    const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
     
     auth = window.auth;
     signInWithEmailAndPassword = signInFn;
@@ -150,7 +151,26 @@ async function handleLogin(e) {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
         
-        console.log('Login realizado com sucesso:', user.email);
+        // Validação fail-closed no Firestore
+        try {
+            const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
+            const userDoc = await getDoc(doc(window.db, 'users', user.uid));
+            if (!userDoc.exists() || userDoc.data()?.role !== 'admin') {
+                await signOut(auth);
+                showLoginError('Área Exclusiva para Administradores do Sistema. Usuário não autorizado.');
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                return;
+            }
+        } catch (permError) {
+            await signOut(auth);
+            showLoginError('Falha ao validar permissões de acesso administrativo.');
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+            return;
+        }
+
+        console.log('Login administrativo realizado com sucesso:', user.email);
         
         // Hide modal and redirect to admin
         hideLoginModal();

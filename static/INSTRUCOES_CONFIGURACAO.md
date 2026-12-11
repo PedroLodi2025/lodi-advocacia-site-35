@@ -23,7 +23,7 @@
 1. Ainda em Authentication, aba **"Users"**
 2. Clique em **"Adicionar usuário"**
 3. Email: `pedro.lodi.adv@gmail.com`
-4. Senha: `ph230570` (ou outra de sua escolha)
+4. Senha: [Defina uma senha forte de sua escolha no Firebase Console]
 5. Clique em **"Adicionar usuário"**
 
 #### D. Configurar Firestore Database
@@ -35,21 +35,12 @@
 
 #### E. Configurar Regras de Segurança
 1. Na aba **"Regras"** do Firestore
-2. **SUBSTITUA** todo o conteúdo por:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /articles/{document} {
-      allow read: if true;
-      allow write: if request.auth != null;
-    }
-  }
-}
-```
-
-3. Clique em **"Publicar"**
+2. **Não publique regras manuais.** A única fonte autorizada é o arquivo
+   [`/firestore.rules`](../firestore.rules) (validado no Firebase Emulator Suite).
+   Cole o conteúdo em **Firestore Database** → **Rules** e clique em **Publicar**.
+   O procedimento completo (provisionamento do administrador, validação e contingência
+   restritiva) está em [docs/S2-B-FIX-seguranca.md](../docs/S2-B-FIX-seguranca.md).
+   **Nunca** publique regras permissivas de emergência.
 
 #### F. Obter Configuração do Firebase
 1. Clique no ícone de **engrenagem** → **"Configurações do projeto"**

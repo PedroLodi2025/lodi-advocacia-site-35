@@ -1,0 +1,144 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // 1. NEGAÇÃO DE ACESSO POR PADRÃO (FAIL-CLOSED)
+    // =========================================================================
+    // Nenhuma coleção ou documento possui acesso concedido por padrão.
+    // Qualquer coleção não prevista explicitamente abaixo permanece bloqueada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // 2. FUNÇÕES AUXILIARES DE AUTENTICAÇÃO E AUTORIZAÇÃO
+    // =========================================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function adminProfilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    // Autorização administrativa baseada exclusivamente no UID autenticado e em
+    // um perfil protegido existente na coleção /users, cujo campo role é 'admin'.
+    // A ausência do perfil, a falha de leitura ou um role diferente resultam em
+    // negação de acesso (fail-closed).
+    function isAdmin() {
+      return isAuthenticated()
+        && exists(adminProfilePath())
+        && get(adminProfilePath()).data.role == 'admin';
+    }
+
+    // =========================================================================
+    // 3. VALIDAÇÃO DE CAMPOS DOS ARTIGOS
+    // =========================================================================
+    function allowedArticleFields() {
+      return [
+        'title', 'description', 'category', 'date', 'button_text',
+        'url', 'image_url', 'user_id', 'created_at', 'updated_at'
+      ];
+    }
+
+    // Apenas URLs HTTPS são aceitas para novos valores. Cadeia vazia é aceita
+    // para preservar registros históricos que não possuem link.
+    // Protocolos inseguros (javascript:, data:, vbscript:, file:, http:) são
+    // rejeitados.
+    function isSafeUrl(value) {
+      return value == ''
+        || (value is string && value.matches('^https://.+$'));
+    }
+
+    // Em atualizações, um valor legado http:// é tolerado somente se permanecer
+    // inalterado, evitando bloquear a edição de artigos históricos. Qualquer
+    // alteração do campo exige HTTPS.
+    function isAllowedUrlOnUpdate(newValue, oldValue) {
+      return isSafeUrl(newValue)
+        || (newValue is string
+            && oldValue is string
+            && newValue == oldValue
+            && newValue.matches('^https?://.+$'));
+    }
+
+    function isValidArticleFields(data, oldUrl, oldImageUrl) {
+      let title = data.get('title', '');
+      let description = data.get('description', '');
+      let category = data.get('category', '');
+      let date = data.get('date', '');
+      let buttonText = data.get('button_text', '');
+      let userId = data.get('user_id', '');
+      let url = data.get('url', '');
+      let imageUrl = data.get('image_url', '');
+
+      return title is string
+        && title.size() > 0
+        && title.size() <= 300
+        && description is string
+        && description.size() > 0
+        && description.size() <= 5000
+        && category is string
+        && category.size() > 0
+        && category.size() <= 100
+        && date is string
+        && date.size() <= 40
+        && buttonText is string
+        && buttonText.size() <= 100
+        && userId is string
+        && userId.size() <= 128
+        && isAllowedUrlOnUpdate(url, oldUrl)
+        && isAllowedUrlOnUpdate(imageUrl, oldImageUrl)
+        && (!('created_at' in data) || data.created_at is timestamp)
+        && (!('updated_at' in data) || data.updated_at is timestamp);
+    }
+
+    // =========================================================================
+    // 4. COLEÇÃO 'articles' (ARTIGOS JURÍDICOS)
+    // =========================================================================
+    // O modelo atual não possui campo de publicação: todo documento da coleção
+    // é considerado conteúdo público institucional (sujeito à confirmação do
+    // proprietário). Não há artigos não publicados a proteger.
+    //
+    // - Leitura: pública (site institucional).
+    // - Criação: apenas administradores confirmados, com conjunto de campos
+    //   permitido e payload válido.
+    // - Atualização: apenas administradores confirmados; campos e tipos
+    //   validados; nenhum campo novo pode ser introduzido.
+    // - Exclusão: apenas administradores confirmados.
+    match /articles/{articleId} {
+      allow read: if true;
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(allowedArticleFields())
+        && isValidArticleFields(request.resource.data, '', '');
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowedArticleFields())
+        && isValidArticleFields(
+             request.resource.data,
+             resource.data.get('url', ''),
+             resource.data.get('image_url', '')
+           );
+
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // 5. COLEÇÃO 'users' (PERFIS / PRIVILÉGIOS ADMINISTRATIVOS)
+    // =========================================================================
+    // - Leitura: somente o próprio perfil autenticado (necessário para que o
+    //   cliente confirme sua autorização). Perfis alheios não são legíveis por
+    //   clientes.
+    // - Escrita: NENHUMA pelo SDK cliente, nem mesmo por administradores.
+    //   O provisionamento e a revogação de privilégios são reservados ao
+    //   proprietário no Firebase Console / Admin SDK (contexto privilegiado).
+    //   Isso impede autoatribuição de privilégios e elevação por qualquer
+    //   cliente do Firebase.
+    match /users/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow create, update, delete: if false;
+    }
+  }
+}

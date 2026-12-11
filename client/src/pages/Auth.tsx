@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { Redirect } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -19,14 +19,8 @@ const Auth = () => {
     password: ''
   });
 
-  // Redirect if already authenticated
-  useEffect(() => {
-    if (!loading && user) {
-      // Redirect to admin panel after successful login
-    }
-  }, [user, loading]);
-
-  if (!loading && user) {
+  // Redirect only if already authenticated as confirmed admin
+  if (!loading && user && user.role === 'admin') {
     return <Redirect to="/admin" />;
   }
 
@@ -53,9 +47,9 @@ const Auth = () => {
         description: "Usuário ou senha não autorizados para acesso administrativo.",
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
-    
-    setIsSubmitting(false);
   };
 
 

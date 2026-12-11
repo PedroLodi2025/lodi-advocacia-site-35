@@ -31,7 +31,7 @@ service cloud.firestore {
   }
 }
 
-Teste o login com email "pedro.lodi.adv@gmail.com" e senha "ph230570" (crie esse usuário no Firebase Auth se não existir) e verifique se o painel admin é acessível apenas após autenticação.
+Teste o login com email "pedro.lodi.adv@gmail.com" e senha [REDACTED] (crie esse usuário no Firebase Auth se não existir) e verifique se o painel admin é acessível apenas após autenticação.
 Remova qualquer configuração ou código relacionado ao PostgreSQL/Drizzle e ao servidor Express.js, já que não serão usados.
 
 Após as alterações, o projeto deve rodar localmente no Replit com npm run dev (sem dependência de porta 5000) e na Hostinger sem erros 404. Forneça o código corrigido nos arquivos relevantes (ex.: auth.js, admin.js, articles.js) e atualize index.html ou outros arquivos se necessário. Certifique-se de que o build estático funcione corretamente.

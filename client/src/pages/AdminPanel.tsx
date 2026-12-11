@@ -45,11 +45,13 @@ const AdminPanel = () => {
     'Direito Empresarial'
   ];
 
-  // Load articles and profiles
+  // Load articles and profiles only for confirmed administrators
   useEffect(() => {
-    loadArticles();
-    loadProfiles();
-  }, []);
+    if (!loading && user && user.role === 'admin') {
+      loadArticles();
+      loadProfiles();
+    }
+  }, [user, loading]);
 
   const loadArticles = async () => {
     setIsLoadingData(true);
@@ -176,9 +178,9 @@ const AdminPanel = () => {
     'Direito Empresarial': 'bg-gray-100 text-gray-800'
   };
 
-  // Handle authentication state without early returns
-  if (!loading && !user) {
-    return <Redirect to="/" />;
+  // Fail-closed authorization: deny access unless confirmed administrator
+  if (!loading && (!user || user.role !== 'admin')) {
+    return <Redirect to="/auth" />;
   }
 
   if (loading) {
@@ -186,7 +188,7 @@ const AdminPanel = () => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p>Carregando...</p>
+          <p>Verificando autorização administrativa...</p>
         </div>
       </div>
     );

@@ -79,8 +79,7 @@ Um site profissional para o escritório de advocacia Lodi Advocacia, desenvolvid
 4. Acesse: `http://localhost:5000`
 
 ### Acesso Administrativo
-- **Email**: pedro.lodi.adv@gmail.com
-- **Senha**: ph230570
+- **Autenticação**: Restrita a administradores autorizados via Firebase Authentication. Credenciais gerenciadas diretamente pelo proprietário no Firebase Console.
 
 ## 📝 Desenvolvimento
 

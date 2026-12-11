@@ -174,26 +174,25 @@ export class MemStorage implements IStorage {
 // Initialize storage with PostgreSQL database
 export const storage = new DatabaseStorage();
 
-// Create default admin user for the system - using immediate async call
+// Create default admin user for the system only if explicitly configured via environment
 (async () => {
   try {
-    const existingAdmin = await storage.getUserByEmail("pedro.lodi.adv@gmail.com");
-    console.log(`Checking for existing admin: ${existingAdmin ? 'Found' : 'Not found'}`);
-    
+    const adminEmail = process.env.ADMIN_EMAIL || "pedro.lodi.adv@gmail.com";
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword) {
+      return; // Do not auto-seed admin without explicit environment variable
+    }
+    const existingAdmin = await storage.getUserByEmail(adminEmail);
     if (!existingAdmin) {
-      // Create default admin user with the correct credentials
       const newAdmin = await storage.createUser({
-        email: "pedro.lodi.adv@gmail.com",
-        password: "ph230570", // This will be hashed by bcrypt
+        email: adminEmail,
+        password: adminPassword,
         username: "Pedro Lodi",
         role: "admin"
       });
-      console.log("✓ Default admin user created: pedro.lodi.adv@gmail.com / ph230570");
-      console.log("Admin user details:", { id: newAdmin.id, email: newAdmin.email, role: newAdmin.role });
-    } else {
-      console.log("✓ Admin user already exists: pedro.lodi.adv@gmail.com");
+      console.log(`✓ Admin user initialized for ${newAdmin.email}`);
     }
   } catch (error) {
-    console.error("Error creating default admin user:", error);
+    console.error("Error checking admin user:", error);
   }
 })();

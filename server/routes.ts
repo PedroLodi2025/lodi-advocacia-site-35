@@ -79,9 +79,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Simplified session configuration for development
+  // Session configuration using environment variable or fallback for development
   app.use(session({
-    secret: 'lodi-advocacia-dev-secret-key-2025',
+    secret: process.env.SESSION_SECRET || 'dev-session-secret-change-in-production',
     resave: true,
     saveUninitialized: true,
     cookie: {

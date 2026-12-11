@@ -38,7 +38,7 @@ This is a legal website for Lodi Advocacia, a Portuguese law firm. The project h
   - Migrated all article CRUD operations to Firebase Firestore
   - Updated all frontend components to use Firebase services
   - Configured pure static client-side application with Vite dev server
-  - Admin user can login with: pedro.lodi.adv@gmail.com / ph230570
+  - Admin user authentication via Firebase Auth (credentials managed via Firebase Console)
   - Maintains all original functionality while eliminating backend complexity
 - **2025-08-13**: **MAJOR UPDATE** - Successfully converted to static site for Hostinger hosting
   - Removed all Node.js/Express backend dependencies
@@ -68,7 +68,7 @@ This is a legal website for Lodi Advocacia, a Portuguese law firm. The project h
   - **CRITICAL FIX**: Replaced in-memory storage with PostgreSQL database for data persistence
   - Created PostgreSQL database with proper schema and migrations
   - Articles and user data now persist between server restarts
-  - Created admin user: pedro.lodi.adv@gmail.com / ph230570
+  - Configured admin access for: pedro.lodi.adv@gmail.com (credentials managed via environment/console)
   - Fixed services menu hover behavior for better usability
   - Fixed AdminPanel hooks error preventing logout functionality
   - Changed "Assistência Online" button to link to chat online (chatvolt.ai/@assistentelodi) instead of WhatsApp
