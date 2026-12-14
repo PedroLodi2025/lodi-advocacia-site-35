@@ -1,23 +1,43 @@
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { ChevronRight } from 'lucide-react';
-import { getArticles, Article } from '@/lib/articles';
+import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Calendar, ImageOff, MessageCircle, Scale } from "lucide-react";
+import { getArticles, type Article } from "@/lib/articles";
 
+/**
+ * Área de mídia padronizada: altura fixa, imagem em `object-cover` e queda
+ * institucional escura com ícone discreto quando a imagem não existe ou falha.
+ */
+const ArticleMedia = ({ src, alt }: { src?: string; alt: string }) => {
+  const [failed, setFailed] = useState(false);
+  const showFallback = !src || failed;
 
+  return (
+    <div className="relative h-44 w-full shrink-0 overflow-hidden border-b border-border bg-muted">
+      {!showFallback ? (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover transition-transform duration-500 ease-institutional group-hover:scale-105"
+        />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_120%,hsl(var(--primary)/0.10),transparent_70%)]">
+          {src === undefined ? (
+            <Scale className="h-7 w-7 text-primary/35" aria-hidden="true" />
+          ) : (
+            <ImageOff className="h-7 w-7 text-muted-foreground/50" aria-hidden="true" />
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const ArticlesList = () => {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const categoryColors: Record<string, string> = {
-    'Direito Civil': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-    'Direito Bancário': 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-    'Direito do Trabalho': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-    'Direito de Família': 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
-    'Direito do Consumidor': 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
-    'Direito Empresarial': 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200'
-  };
 
   useEffect(() => {
     loadArticles();
@@ -26,10 +46,9 @@ const ArticlesList = () => {
   const loadArticles = async () => {
     try {
       const articlesList = await getArticles();
-      // Limit to 6 articles for the homepage
       setArticles(articlesList.slice(0, 6));
-    } catch (err) {
-      console.error('Error loading articles:', err);
+    } catch (error) {
+      console.error("Error loading articles:", error);
     } finally {
       setLoading(false);
     }
@@ -37,136 +56,119 @@ const ArticlesList = () => {
 
   const handleButtonClick = (article: Article) => {
     if (article.url) {
-      window.open(article.url, '_blank');
-    } else {
-      // Scroll to contact section if no URL provided
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      window.open(article.url, "_blank", "noopener,noreferrer");
+      return;
     }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  if (loading) {
-    return (
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground mb-4">Artigos Recentes</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Fique por dentro das últimas novidades e decisões do mundo jurídico
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-card rounded-xl p-6 shadow-lg border border-border animate-pulse">
-                <div className="h-6 bg-muted rounded mb-4"></div>
-                <div className="h-4 bg-muted rounded mb-2"></div>
-                <div className="h-4 bg-muted rounded mb-2"></div>
-                <div className="h-4 bg-muted rounded mb-4 w-3/4"></div>
-                <div className="h-10 bg-muted rounded"></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const formatDate = (value: string) => {
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleDateString("pt-BR");
+  };
 
   return (
-    <section className="py-20 bg-background" id="articles">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">Artigos Recentes</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Fique por dentro das últimas novidades e decisões do mundo jurídico
+    <section id="articles" className="section-y scroll-mt-24">
+      <div className="container">
+        <header className="mx-auto mb-14 max-w-3xl text-center lg:mb-20">
+          <p className="eyebrow mb-4">Publicações</p>
+          <h2 className="text-3xl text-foreground sm:text-4xl lg:text-5xl">
+            Artigos <span className="text-primary">recentes</span>
+          </h2>
+          <div className="rule-gold mx-auto mt-6" />
+          <p className="mt-6 text-base text-muted-foreground lg:text-lg">
+            Fique por dentro das últimas novidades e decisões do mundo jurídico.
           </p>
-        </div>
+        </header>
 
-        {articles.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-xl text-muted-foreground">
-              Nenhum artigo publicado ainda. Em breve teremos novos conteúdos!
-            </p>
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            {articles.map((article) => (
-              <div key={article.id} className="bg-card rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-xl transition-all duration-300 group">
-                {article.image_url && (
-                  <div className="h-[200px] w-full overflow-hidden flex items-center justify-center bg-gray-50 dark:bg-gray-800">
-                    <img 
-                      src={article.image_url} 
-                      alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  </div>
-                )}
-                
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <Badge className={`${categoryColors[article.category] || 'bg-gray-100 text-gray-800'} border-0`}>
-                      {article.category}
-                    </Badge>
-                    <span className="text-sm text-muted-foreground">
-                      {new Date(article.date).toLocaleDateString('pt-BR')}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
-                    {article.title}
-                  </h3>
-                  
-                  <p className="text-muted-foreground mb-6 line-clamp-3">
-                    {article.description}
-                  </p>
-                  
-                  <Button 
-                    onClick={() => handleButtonClick(article)}
-                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"
-                    variant="outline"
-                  >
-                    {article.button_text}
-                    <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+        {loading ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div key={index} className="overflow-hidden rounded-lg border border-border bg-card">
+                <div className="h-44 animate-pulse bg-muted" />
+                <div className="space-y-3 p-6">
+                  <div className="h-4 w-24 animate-pulse rounded-sm bg-muted" />
+                  <div className="h-5 animate-pulse rounded-sm bg-muted" />
+                  <div className="h-4 animate-pulse rounded-sm bg-muted" />
+                  <div className="h-4 w-3/4 animate-pulse rounded-sm bg-muted" />
                 </div>
               </div>
             ))}
           </div>
+        ) : articles.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-border bg-card/40 px-6 py-16 text-center">
+            <p className="text-base text-muted-foreground">
+              Nenhum artigo publicado ainda. Em breve teremos novos conteúdos.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <article
+                key={article.id}
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 ease-institutional hover:-translate-y-1 hover:border-border-strong hover:shadow-md"
+              >
+                <ArticleMedia src={article.image_url || undefined} alt={article.title} />
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    <Badge
+                      variant="outline"
+                      className="rounded-sm border-border-strong bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-primary"
+                    >
+                      {article.category}
+                    </Badge>
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <Calendar className="h-3.5 w-3.5" />
+                      {formatDate(article.date)}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-semibold leading-snug text-card-foreground transition-colors duration-300 ease-institutional group-hover:text-primary">
+                    {article.title}
+                  </h3>
+
+                  <p className="mt-3 mb-5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {article.description}
+                  </p>
+
+                  <Button
+                    variant="outline"
+                    className="mt-auto w-full justify-between"
+                    onClick={() => handleButtonClick(article)}
+                  >
+                    {article.button_text}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-institutional group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
         )}
 
-        {/* Call to Action */}
-        <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-8 text-center border border-border">
-          <h3 className="text-2xl font-bold text-foreground mb-4">
+        <div className="mt-16 rounded-lg border border-border bg-card p-8 text-center shadow-md lg:mt-20 lg:p-12">
+          <h3 className="font-display text-2xl font-semibold text-foreground lg:text-3xl">
             Precisa de orientação jurídica especializada?
           </h3>
-          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-            Nossa equipe está pronta para analisar seu caso e oferecer as melhores soluções jurídicas. 
+          <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground lg:text-base">
+            Nossa equipe está pronta para analisar seu caso e oferecer as melhores soluções jurídicas.
             Entre em contato conosco para uma consulta personalizada.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg"
-              className="bg-[#ab1c09e6] text-[#f2f4f7] hover:bg-primary/90 shadow-lg hover:shadow-xl"
-              onClick={() => {
-                const contactSection = document.getElementById('contact');
-                if (contactSection) {
-                  contactSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-            >
-              Consultar Advogado
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button size="lg" onClick={scrollToContact}>
+              Consultar advogado
             </Button>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="lg"
-              className="bg-green-600 hover:bg-green-700 text-white border-green-600 hover:border-green-700"
-              onClick={() => window.open('https://chatvolt.ai/@assistentelodi', '_blank')}
+              onClick={() => window.open("https://chatvolt.ai/@assistentelodi", "_blank", "noopener,noreferrer")}
             >
-              Assistência Online
+              <MessageCircle className="h-4 w-4" />
+              Assistência online
             </Button>
           </div>
         </div>

@@ -118,7 +118,7 @@ Antes da remoção de `static/`, `replit.md` e `GIT_UPDATES.md`, foram preservad
 e em `README.md`: a trajetória de migração (Lovable → Replit → Firebase → hospedagem estática),
 as instruções de configuração do Firebase (já vigentes em `docs/S2-B-FIX-seguranca.md` e
 `client/src/lib/firestore-rules.md`), o conteúdo institucional e o modelo de dados canônico de
-artigos. Tudo o que foi removido é recuperável pelo histórico Git (seção 9).
+artigos. Tudo o que foi removido é recuperável pelo histórico Git (seção 10).
 
 ---
 
@@ -180,7 +180,27 @@ funcionem em acesso direto e recarregamento (validado localmente com `vite previ
 
 ---
 
-## 7. Comandos oficiais
+## 7. Infraestrutura de Armazenamento — Cloudflare R2
+
+| Item | Valor |
+|---|---|
+| Bucket | `lodiadvocacia-media` |
+| Classe | Standard |
+| Acesso público | Desabilitado |
+| Prefixos | `artigos/`, `institucional/`, `servicos/` |
+| Data de criação | 14 de dezembro de 2026 |
+| Subdomínio de distribuição (proposto) | `media.lodiadvocacia.com.br` (não configurado) |
+| Integração prevista | Cloudflare Worker com validação de autenticação Firebase e privilégios administrativos |
+| Etapa de implementação | S5 (futura — não implementada nesta etapa) |
+
+O bucket está preparado para a futura implementação do gerenciamento de imagens na etapa S5. A
+integração deverá utilizar Cloudflare Worker com validação da autenticação Firebase e dos privilégios
+administrativos. Não foram gerados tokens, não houve alteração de DNS e nenhum dado existente foi
+modificado nesta etapa. O cronograma oficial foi preservado.
+
+---
+
+## 8. Comandos oficiais
 
 ```bash
 npm ci                 # instalação reproduzível
@@ -201,9 +221,9 @@ permitir a verificação de tipagem dos testes sem reduzir as verificações exi
 
 ---
 
-## 8. Auditoria de dependências
+## 9. Auditoria de dependências
 
-### 8.1 Antes e depois
+### 9.1 Antes e depois
 
 | Escopo | Antes (S2-B) | Depois (S2-C) |
 |---|---|---|
@@ -213,7 +233,7 @@ permitir a verificação de tipagem dos testes sem reduzir as verificações exi
 
 Redução de **19 vulnerabilidades de produção** (17 altas) e de **9 no total**.
 
-### 8.2 Vulnerabilidades de produção remanescentes (diagnóstico)
+### 9.2 Vulnerabilidades de produção remanescentes (diagnóstico)
 
 **`@grpc/grpc-js` 1.9.15** — cadeia `firebase@12.1.0 → @firebase/firestore@4.9.0 → @grpc/grpc-js (~1.9.0)`.
 Advisories: GHSA-5375-pq7m-f5r2 e GHSA-99f4-grh7-6pcq (corrigidos em `<1.9.16`), GHSA-m9gg-hp2v-232j
@@ -252,7 +272,7 @@ autorização. `npm audit fix` (sem `--force`) alteraria 47 pacotes do toolchain
 `npm update websocket-driver` e `npm update @grpc/grpc-js` (patch dentro dos ranges), reexecutar as
 4 suítes e o build; a correção integral do `@grpc/grpc-js` permanece atrelada ao `firebase@13`.
 
-### 8.3 Vulnerabilidades de desenvolvimento (17 → 27)
+### 9.3 Vulnerabilidades de desenvolvimento (17 → 27)
 
 O aumento de 17 para 27 é **reclassificação**, não surgimento de novas falhas:
 
@@ -269,7 +289,7 @@ Nenhum desses pacotes compõe o artefato publicado.
 
 ---
 
-## 9. Recuperação de componentes removidos (histórico Git)
+## 10. Recuperação de componentes removidos (histórico Git)
 
 Tudo o que foi removido permanece no commit homologado da S2-B:
 **`daa2abd2061d50e4cf6fb48986357f11f5e1c175`**.
@@ -289,9 +309,9 @@ O histórico **não** foi reescrito nesta etapa.
 
 ---
 
-## 10. Riscos e pendências remanescentes
+## 11. Riscos e pendências remanescentes
 
-1. **`firebase@12` com 2 vulnerabilidades transitivas de produção** (seção 8.2) — upgrade major
+1. **`firebase@12` com 2 vulnerabilidades transitivas de produção** (seção 9.2) — upgrade major
    planejado e autorização específica necessária.
 2. **Vulnerabilidades de ferramental de desenvolvimento** (27) — sem impacto no artefato publicado;
    saneamento acompanha futuras atualizações de toolchain.
@@ -305,7 +325,7 @@ O histórico **não** foi reescrito nesta etapa.
 
 ---
 
-## 11. Testes
+## 12. Testes
 
 | Suíte | Testes | Comando |
 |---|---|---|
@@ -319,7 +339,7 @@ A suíte arquitetural bloqueia regressões: scripts oficiais, ausência de depen
 legados, fallback SPA, artefatos de segurança e consistência do lockfile.
 ---
 
-## 12. Validação funcional (S2-C-CLOSE)
+## 13. Validação funcional (S2-C-CLOSE)
 
 Validação realizada com navegador automatizado (Playwright/Chromium integrado) sobre o build de
 produção servido localmente.

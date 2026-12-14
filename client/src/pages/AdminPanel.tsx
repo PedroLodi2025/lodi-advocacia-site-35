@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import { Plus, Edit, Trash2, Users, FileText, LogOut, Upload } from 'lucide-react';
+import { Plus, Edit, Trash2, Users, FileText, ImageOff, LogOut } from 'lucide-react';
 import { getArticles, createArticle, updateArticle, deleteArticle, Article } from '@/lib/articles';
 
 interface Profile {
@@ -169,13 +169,14 @@ const AdminPanel = () => {
     }
   };
 
+  // Categorias harmonizadas com a identidade institucional (sem cores saturadas).
   const categoryColors: Record<string, string> = {
-    'Direito Civil': 'bg-blue-100 text-blue-800',
-    'Direito Bancário': 'bg-green-100 text-green-800',
-    'Direito do Trabalho': 'bg-yellow-100 text-yellow-800',
-    'Direito de Família': 'bg-purple-100 text-purple-800',
-    'Direito do Consumidor': 'bg-red-100 text-red-800',
-    'Direito Empresarial': 'bg-gray-100 text-gray-800'
+    'Direito Civil': 'border-border-strong bg-primary/10 text-primary',
+    'Direito Bancário': 'border-border-strong bg-primary/10 text-primary',
+    'Direito do Trabalho': 'border-border-strong bg-primary/10 text-primary',
+    'Direito de Família': 'border-border-strong bg-primary/10 text-primary',
+    'Direito do Consumidor': 'border-border-strong bg-primary/10 text-primary',
+    'Direito Empresarial': 'border-border-strong bg-primary/10 text-primary'
   };
 
   // Fail-closed authorization: deny access unless confirmed administrator
@@ -185,10 +186,10 @@ const AdminPanel = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p>Verificando autorização administrativa...</p>
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-border border-t-primary" />
+          <p className="text-sm text-muted-foreground">Verificando autorização administrativa...</p>
         </div>
       </div>
     );
@@ -196,20 +197,33 @@ const AdminPanel = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="bg-card border-b border-border">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">Painel Administrativo</h1>
-              <p className="text-muted-foreground">Lodi Advocacia</p>
+      {/* Cabeçalho institucional */}
+      <header className="border-b border-border bg-card">
+        <div className="container">
+          <div className="flex flex-wrap items-center justify-between gap-4 py-4">
+            <div className="flex items-center gap-4">
+              <img
+                src="/lodi-logo-transparent.png"
+                alt="Lodi Advocacia"
+                width={330}
+                height={403}
+                className="h-11 w-auto"
+              />
+              <div>
+                <h1 className="font-display text-xl font-semibold text-foreground lg:text-2xl">
+                  Painel administrativo
+                </h1>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Lodi Advocacia · OAB/SP 210.428
+                </p>
+              </div>
             </div>
-            <div className="flex items-center space-x-4">
-              <span className="text-sm text-muted-foreground">
+            <div className="flex items-center gap-3">
+              <span className="hidden max-w-[16rem] truncate text-xs text-muted-foreground sm:block" title={user?.email}>
                 {user?.email}
               </span>
-              <Button variant="outline" onClick={signOut}>
-                <LogOut className="h-4 w-4 mr-2" />
+              <Button variant="outline" size="sm" onClick={signOut}>
+                <LogOut className="h-4 w-4" />
                 Sair
               </Button>
             </div>
@@ -217,16 +231,16 @@ const AdminPanel = () => {
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8">
+      <div className="container py-8 lg:py-10">
         <Tabs defaultValue="articles" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="articles" className="flex items-center space-x-2">
+          <TabsList className="grid w-full max-w-md grid-cols-2">
+            <TabsTrigger value="articles" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] sm:text-[0.6875rem]">
               <FileText className="h-4 w-4" />
-              <span>Gerenciar Artigos</span>
+              <span>Artigos</span>
             </TabsTrigger>
-            <TabsTrigger value="users" className="flex items-center space-x-2">
+            <TabsTrigger value="users" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] sm:text-[0.6875rem]">
               <Users className="h-4 w-4" />
-              <span>Gerenciar Usuários</span>
+              <span>Usuários</span>
             </TabsTrigger>
           </TabsList>
 
@@ -235,9 +249,9 @@ const AdminPanel = () => {
             {/* Create Article Form */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Plus className="h-5 w-5" />
-                  <span>Criar Novo Artigo</span>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Plus className="h-5 w-5 text-primary" />
+                  <span>Criar novo artigo</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -313,7 +327,7 @@ const AdminPanel = () => {
                     </p>
                     {newArticle.image_url && (
                       <div className="mt-2">
-                        <div className="w-[400px] h-[200px] border border-border rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-800 flex items-center justify-center">
+                        <div className="flex h-[200px] w-[400px] max-w-full items-center justify-center overflow-hidden rounded-sm border border-border bg-muted">
                           <img 
                             src={newArticle.image_url} 
                             alt="Preview" 
@@ -324,14 +338,14 @@ const AdminPanel = () => {
                               if (placeholder) placeholder.style.display = 'flex';
                             }}
                           />
-                          <div 
-                            className="w-full h-full flex items-center justify-center text-muted-foreground"
+                          <div
+                            className="flex h-full w-full items-center justify-center text-muted-foreground"
                             style={{ display: 'none' }}
                           >
-                            <div className="text-center">
-                              <div className="text-2xl mb-1">❌</div>
-                              <span className="text-xs">URL inválida</span>
-                            </div>
+                            <span className="flex items-center gap-2 text-xs">
+                              <ImageOff className="h-4 w-4" />
+                              URL inválida
+                            </span>
                           </div>
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
@@ -350,7 +364,7 @@ const AdminPanel = () => {
             {/* Articles List */}
             <Card>
               <CardHeader>
-                <CardTitle>Artigos Publicados</CardTitle>
+                <CardTitle>Artigos publicados</CardTitle>
               </CardHeader>
               <CardContent>
                 {isLoadingData ? (
@@ -363,9 +377,9 @@ const AdminPanel = () => {
                     Nenhum artigo encontrado. Crie o primeiro artigo!
                   </p>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="divide-y divide-border overflow-hidden rounded-lg border border-border">
                     {articles.map((article) => (
-                      <div key={article.id} className="border border-border rounded-lg p-4">
+                      <div key={article.id} className="p-4 transition-colors duration-200 ease-institutional hover:bg-secondary/40">
                         {editingArticle?.id === article.id ? (
                           <form onSubmit={handleUpdateArticle} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -432,7 +446,7 @@ const AdminPanel = () => {
                               </p>
                               {editingArticle.image_url && (
                                 <div className="mt-2">
-                                  <div className="w-[400px] h-[200px] border border-border rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-800 flex items-center justify-center">
+                                  <div className="flex h-[200px] w-[400px] max-w-full items-center justify-center overflow-hidden rounded-sm border border-border bg-muted">
                                     <img 
                                       src={editingArticle.image_url} 
                                       alt="Preview" 
@@ -443,14 +457,14 @@ const AdminPanel = () => {
                                         if (placeholder) placeholder.style.display = 'flex';
                                       }}
                                     />
-                                    <div 
-                                      className="w-full h-full flex items-center justify-center text-muted-foreground"
+                                    <div
+                                      className="h-full w-full items-center justify-center text-muted-foreground"
                                       style={{ display: 'none' }}
                                     >
-                                      <div className="text-center">
-                                        <div className="text-2xl mb-1">❌</div>
-                                        <span className="text-xs">URL inválida</span>
-                                      </div>
+                                      <span className="flex items-center gap-2 text-xs">
+                                        <ImageOff className="h-4 w-4" />
+                                        URL inválida
+                                      </span>
                                     </div>
                                   </div>
                                   <p className="text-xs text-muted-foreground mt-1">
@@ -467,74 +481,88 @@ const AdminPanel = () => {
                             </div>
                           </form>
                         ) : (
-                          <div>
-                            <div className="flex items-start justify-between mb-2">
-                              <div className="flex-1">
-                                <div className="mb-3 w-32 h-20 bg-gray-50 dark:bg-gray-800 rounded-lg border border-border flex items-center justify-center overflow-hidden">
-                                  {article.image_url ? (
-                                    <img 
-                                      src={article.image_url} 
-                                      alt={article.title}
-                                      className="w-full h-full object-cover"
-                                      onError={(e) => {
-                                        e.currentTarget.style.display = 'none';
-                                        const placeholder = e.currentTarget.nextElementSibling as HTMLElement;
-                                        if (placeholder) placeholder.style.display = 'flex';
-                                      }}
-                                    />
-                                  ) : null}
-                                  <div 
-                                    className="w-full h-full flex items-center justify-center text-muted-foreground text-xs"
-                                    style={{ display: article.image_url ? 'none' : 'flex' }}
-                                  >
-                                    📄
+                          <div className="flex gap-4">
+                            {/* Miniatura única — sem duplicidade de imagens no card */}
+                            <div className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-muted">
+                              {article.image_url ? (
+                                <img
+                                  src={article.image_url}
+                                  alt={article.title}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover"
+                                  onError={(event) => {
+                                    event.currentTarget.style.display = 'none';
+                                    const fallback = event.currentTarget.nextElementSibling as HTMLElement;
+                                    if (fallback) fallback.style.display = 'flex';
+                                  }}
+                                />
+                              ) : null}
+                              <span
+                                className="h-full w-full items-center justify-center text-muted-foreground"
+                                style={{ display: article.image_url ? 'none' : 'flex' }}
+                              >
+                                <ImageOff className="h-4 w-4" />
+                              </span>
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="min-w-0">
+                                  <h3 className="truncate font-medium text-foreground">{article.title}</h3>
+                                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <Badge
+                                      variant="outline"
+                                      className={`px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] ${categoryColors[article.category] || 'border-border-strong bg-primary/10 text-primary'}`}
+                                    >
+                                      {article.category}
+                                    </Badge>
+                                    <span className="text-xs text-muted-foreground">
+                                      {new Date(article.date).toLocaleDateString('pt-BR')}
+                                    </span>
                                   </div>
                                 </div>
-                                <h3 className="font-semibold text-lg">{article.title}</h3>
-                                <Badge className={`mt-1 ${categoryColors[article.category] || 'bg-gray-100 text-gray-800'}`}>
-                                  {article.category}
-                                </Badge>
+
+                                <div className="flex shrink-0 items-center gap-1">
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-9 w-9"
+                                    title="Editar artigo"
+                                    aria-label={`Editar artigo ${article.title}`}
+                                    onClick={() => setEditingArticle(article)}
+                                  >
+                                    <Edit className="h-4 w-4" />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-9 w-9 text-muted-foreground hover:text-destructive"
+                                    title="Excluir artigo"
+                                    aria-label={`Excluir artigo ${article.title}`}
+                                    onClick={() => handleDeleteArticle(article.id)}
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </div>
                               </div>
-                              <div className="flex space-x-2 ml-4">
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => setEditingArticle(article)}
-                                >
-                                  <Edit className="h-4 w-4" />
-                                </Button>
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => handleDeleteArticle(article.id)}
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
+
+                              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                                {article.description}
+                              </p>
+
+                              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                                <span>Botão: “{article.button_text}”</span>
+                                {article.url && (
+                                  <a
+                                    href={article.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-primary hover:underline"
+                                  >
+                                    Ver URL
+                                  </a>
+                                )}
                               </div>
-                            </div>
-                            <p className="text-muted-foreground mb-2">{article.description}</p>
-                            {article.image_url && (
-                              <div className="mb-3">
-                                <img 
-                                  src={article.image_url} 
-                                  alt={article.title}
-                                  className="max-w-xs max-h-32 rounded-lg border border-border object-cover"
-                                />
-                              </div>
-                            )}
-                            <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                              <span>Data: {new Date(article.date).toLocaleDateString('pt-BR')}</span>
-                              <span>Botão: "{article.button_text}"</span>
-                              {article.url && (
-                                <a 
-                                  href={article.url} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer"
-                                  className="text-primary hover:underline"
-                                >
-                                  Ver URL
-                                </a>
-                              )}
                             </div>
                           </div>
                         )}
@@ -550,7 +578,7 @@ const AdminPanel = () => {
           <TabsContent value="users" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Usuários Cadastrados</CardTitle>
+                <CardTitle>Usuários cadastrados</CardTitle>
               </CardHeader>
               <CardContent>
                 {profiles.length === 0 ? (

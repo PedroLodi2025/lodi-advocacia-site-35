@@ -2,102 +2,255 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Garantir que botões sejam clicáveis */
-button {
-  cursor: pointer !important;
-  pointer-events: auto !important;
+/* ============================================================================
+   LODI ADVOCACIA — SISTEMA VISUAL INSTITUCIONAL
+   ----------------------------------------------------------------------------
+   Paleta oficial:
+     Preto    #09090B   hsl(240 10% 4%)
+     Grafite  #18181B   hsl(240 6% 10%)
+     Dourado  #C9A35B   hsl(39 50% 57%)
+     Marfim   #F4F1EA   hsl(42 31% 94%)
+   Tipografia: Cormorant Garamond (títulos) + Inter (interfaces e texto).
+   Todos os tokens ficam centralizados aqui; os componentes consomem sempre
+   as variáveis semânticas abaixo.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- tipografia */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-var-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-var-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-button:disabled {
-  cursor: not-allowed !important;
-  pointer-events: none !important;
+:root {
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* escala tipográfica */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.375rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.65;
+
+  --tracking-tight: -0.015em;
+  --tracking-caps: 0.14em;
+
+  /* espaçamento institucional */
+  --space-gutter: 1.25rem;
+  --section-y: 3.75rem;
+  --section-y-lg: 5.25rem;
+  --container-max: 80rem;
 }
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* ============================================================ tokens ====== */
 @layer base {
   :root {
-    /* Dark theme for law firm */
-    --background: 220 26% 8%;
-    --foreground: 45 100% 95%;
+    /* superfícies */
+    --background: 240 10% 4%;         /* Preto      #09090B */
+    --foreground: 42 31% 94%;         /* Marfim     #F4F1EA */
 
-    --card: 220 26% 10%;
-    --card-foreground: 45 100% 95%;
+    --card: 240 6% 10%;               /* Grafite    #18181B */
+    --card-foreground: 42 31% 94%;
 
-    --popover: 220 26% 10%;
-    --popover-foreground: 45 100% 95%;
+    --popover: 240 6% 10%;
+    --popover-foreground: 42 31% 94%;
 
-    /* Gold primary color */
-    --primary: 45 95% 60%;
-    --primary-foreground: 220 26% 8%;
+    /* dourado institucional */
+    --primary: 39 50% 57%;            /* Dourado    #C9A35B */
+    --primary-foreground: 240 10% 6%;
+    --primary-soft: 39 50% 72%;
+    --primary-strong: 39 52% 46%;
 
-    /* Red accent for CTA buttons */
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --accent: 39 50% 57%;
+    --accent-foreground: 240 10% 6%;
 
-    /* Green for online support */
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 100%;
+    /* superfícies elevadas */
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 42 31% 94%;
 
-    /* Dark card backgrounds */
-    --secondary: 220 26% 12%;
-    --secondary-foreground: 45 100% 95%;
+    --muted: 240 6% 13%;
+    --muted-foreground: 42 14% 68%;
 
-    --muted: 220 26% 14%;
-    --muted-foreground: 45 50% 75%;
+    /* linhas e campos */
+    --border: 240 6% 18%;
+    --border-strong: 39 30% 32%;
+    --input: 240 6% 14%;
+    --ring: 39 50% 57%;
 
-    --accent: 45 95% 60%;
-    --accent-foreground: 220 26% 8%;
+    /* estados */
+    --destructive: 0 52% 46%;
+    --destructive-foreground: 42 31% 96%;
+    --success: 152 34% 38%;           /* verde moderado (WhatsApp) */
+    --success-foreground: 42 31% 96%;
 
-    --border: 220 26% 20%;
-    --input: 220 26% 16%;
-    --ring: 45 95% 60%;
+    /* marfim de apoio para blocos claros */
+    --ivory: 42 31% 94%;
+    --ivory-foreground: 240 10% 7%;
 
-    --radius: 0.75rem;
+    /* geometria */
+    --radius: 0.5rem;
+    --radius-sm: 0.375rem;
+    --radius-lg: 0.75rem;
+    --radius-pill: 999px;
 
-    /* Gold gradients */
-    --gradient-gold: linear-gradient(135deg, hsl(45 95% 60%), hsl(45 95% 75%));
-    --gradient-dark: linear-gradient(180deg, hsl(220 26% 8%), hsl(220 26% 6%));
-    
-    /* Elegant shadows */
-    --shadow-gold: 0 10px 30px -5px hsl(45 95% 60% / 0.3);
-    --shadow-elegant: 0 20px 40px -10px hsl(220 26% 4% / 0.5);
+    /* elevação discreta */
+    --shadow-sm: 0 1px 2px 0 hsl(240 10% 2% / 0.5);
+    --shadow-md: 0 8px 24px -12px hsl(240 10% 2% / 0.65);
+    --shadow-lg: 0 20px 48px -24px hsl(240 10% 2% / 0.75);
+    --shadow-gold: 0 12px 32px -18px hsl(39 50% 57% / 0.45);
+
+    /* movimento */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 150ms;
+    --duration-base: 240ms;
+    --duration-slow: 420ms;
+
+    /* fundo da seção Hero — opacidade da imagem de fundo (Deusa Dourada) */
+    --hero-bg-opacity: 0.25;
   }
 
-  .dark {
-    /* Keep same values for dark mode as root since we're using dark theme by default */
-    --background: 220 26% 8%;
-    --foreground: 45 100% 95%;
-    --card: 220 26% 10%;
-    --card-foreground: 45 100% 95%;
-    --popover: 220 26% 10%;
-    --popover-foreground: 45 100% 95%;
-    --primary: 45 95% 60%;
-    --primary-foreground: 220 26% 8%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 100%;
-    --secondary: 220 26% 12%;
-    --secondary-foreground: 45 100% 95%;
-    --muted: 220 26% 14%;
-    --muted-foreground: 45 50% 75%;
-    --accent: 45 95% 60%;
-    --accent-foreground: 220 26% 8%;
-    --border: 220 26% 20%;
-    --input: 220 26% 16%;
-    --ring: 45 95% 60%;
+  @media (max-width: 767px) {
+    :root {
+      --hero-bg-opacity: 0.15;
+    }
   }
 }
 
+/* ======================================================== base =========== */
 @layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* =================================================== utilitários ========= */
+@layer components {
+  /* rótulo institucional em caixa alta */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: hsl(var(--primary));
+  }
+
+  /* filete dourado de apoio */
+  .rule-gold {
+    height: 1px;
+    width: 4rem;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary) / 0));
+  }
+
+  .container-institutional {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+
+  .section-y {
+    padding-block: var(--section-y);
+  }
+
+  @media (min-width: 1024px) {
+    .section-y {
+      padding-block: var(--section-y-lg);
+    }
+  }
+
+  /* painel padrão */
+  .panel {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ornamento dourado fino */
+  .hairline-gold {
+    border-color: hsl(var(--border-strong));
+  }
+}
+
+/* ============================================= movimento reduzido ======== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

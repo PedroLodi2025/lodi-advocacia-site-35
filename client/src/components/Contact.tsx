@@ -3,39 +3,37 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { MapPin, Phone, Mail, Clock, CheckCircle } from "lucide-react";
+import { CheckCircle, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setIsSubmitting(true);
 
-    const form = e.currentTarget;
+    const form = event.currentTarget;
     const formData = new FormData(form);
 
     try {
       const response = await fetch("https://formspree.io/f/xdkdkevp", {
         method: "POST",
         body: formData,
-        headers: {
-          Accept: "application/json",
-        },
+        headers: { Accept: "application/json" },
       });
 
-      if (response.ok) {
-        setIsSubmitted(true);
-        toast({
-          title: "Mensagem enviada com sucesso!",
-          description: "Entraremos em contato em breve.",
-        });
-        form.reset();
-      } else {
+      if (!response.ok) {
         throw new Error("Erro no envio");
       }
+
+      setIsSubmitted(true);
+      toast({
+        title: "Mensagem enviada com sucesso!",
+        description: "Entraremos em contato em breve.",
+      });
+      form.reset();
     } catch (error) {
       toast({
         title: "Erro ao enviar mensagem",
@@ -47,169 +45,156 @@ const Contact = () => {
     }
   };
 
+  const channels = [
+    {
+      icon: Phone,
+      label: "WhatsApp",
+      value: "(19) 99939-1285",
+      hint: "Atendimento rápido e direto",
+    },
+    {
+      icon: Mail,
+      label: "E-mail",
+      value: "contato@lodiadvocacia.com.br",
+      hint: "Resposta em até 24h",
+    },
+    {
+      icon: MapPin,
+      label: "Endereço",
+      value: "Rua Gal. Luiz F. de Matos, 3338 — Jardim Roma, Pirassununga/SP",
+      hint: "Atendimento presencial com agendamento",
+    },
+    {
+      icon: Clock,
+      label: "Horário de atendimento",
+      value: "Segunda à Sexta: 8h às 18h · Sábado: 8h às 12h",
+      hint: "Fuso horário de Brasília",
+    },
+  ];
+
   return (
-    <section id="contact" className="py-20 lg:py-32 bg-secondary/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Entre em <span className="text-primary">Contato</span>
+    <section id="contact" className="section-y scroll-mt-24 border-t border-border bg-card/40">
+      <div className="container">
+        <header className="mx-auto mb-14 max-w-3xl text-center lg:mb-20">
+          <p className="eyebrow mb-4">Fale conosco</p>
+          <h2 className="text-3xl text-foreground sm:text-4xl lg:text-5xl">
+            Entre em <span className="text-primary">contato</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Pronto para resolver sua questão jurídica? Entre em contato conosco 
-            e receba orientação especializada.
+          <div className="rule-gold mx-auto mt-6" />
+          <p className="mt-6 text-base text-muted-foreground lg:text-lg">
+            Pronto para resolver sua questão jurídica? Entre em contato conosco e receba orientação
+            especializada.
           </p>
-        </div>
+        </header>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="bg-card rounded-2xl p-8 shadow-xl border border-border">
-              <h3 className="text-2xl font-bold text-card-foreground mb-6">
-                Informações de Contato
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2 lg:gap-8">
+          {/* Canais de atendimento */}
+          <div className="space-y-5">
+            <div className="rounded-lg border border-border bg-card p-6 shadow-md lg:p-8">
+              <h3 className="font-display text-xl font-semibold text-card-foreground">
+                Informações de contato
               </h3>
-              
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-card-foreground mb-1">WhatsApp</h4>
-                    <p className="text-muted-foreground">(19) 99939-1285</p>
-                    <p className="text-sm text-muted-foreground">Atendimento rápido e direto</p>
-                  </div>
-                </div>
 
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-card-foreground mb-1">E-mail</h4>
-                    <p className="text-muted-foreground">contato@lodiadvocacia.com.br</p>
-                    <p className="text-sm text-muted-foreground">Resposta em até 24h</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-card-foreground mb-1">Endereço</h4>
-                    <p className="text-muted-foreground">
-                      Rua Gal. Luiz F. de Matos, 3338<br />
-                      Jardim Roma - Pirassununga/SP
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Clock className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-card-foreground mb-1">Horário de Atendimento</h4>
-                    <p className="text-muted-foreground">
-                      Segunda à Sexta: 8h às 18h<br />
-                      Sábado: 8h às 12h
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <ul className="mt-6 space-y-6">
+                {channels.map(({ icon: Icon, label, value, hint }) => (
+                  <li key={label} className="flex items-start gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border-strong bg-primary/10">
+                      <Icon className="h-4 w-4 text-primary" />
+                    </span>
+                    <div>
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                        {label}
+                      </p>
+                      <p className="mt-1 text-sm text-card-foreground">{value}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Quick Action Buttons */}
-            <div className="space-y-4">
-              <Button 
-                variant="success" 
-                size="lg" 
-                className="w-full text-base"
-                onClick={() => window.open("https://chatvolt.ai/@assistentelodi", "_blank")}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Button
+                size="lg"
+                className="w-full"
+                onClick={() =>
+                  window.open("https://chatvolt.ai/@assistentelodi", "_blank", "noopener,noreferrer")
+                }
               >
-                🟢 Atendimento Online Imediato
+                <MessageCircle className="h-4 w-4" />
+                Atendimento online
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="w-full text-base"
-                onClick={() => window.open("https://wa.me/5519999391285", "_blank")}
+              <Button
+                size="lg"
+                variant="success"
+                className="w-full"
+                onClick={() => window.open("https://wa.me/5519999391285", "_blank", "noopener,noreferrer")}
               >
-                📱 WhatsApp: (19) 99939-1285
+                <Phone className="h-4 w-4" />
+                WhatsApp
               </Button>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-card rounded-2xl p-8 shadow-xl border border-border">
-            <h3 className="text-2xl font-bold text-card-foreground mb-6">
-              Envie sua Mensagem
+          {/* Formulário */}
+          <div className="rounded-lg border border-border bg-card p-6 shadow-md lg:p-8">
+            <h3 className="font-display text-xl font-semibold text-card-foreground">
+              Envie sua mensagem
             </h3>
 
             {isSubmitted ? (
-              <div className="text-center py-12 space-y-4">
-                <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle className="h-8 w-8 text-success" />
-                </div>
-                <h4 className="text-xl font-semibold text-card-foreground">
-                  Mensagem Enviada!
+              <div className="space-y-5 py-14 text-center">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-sm border border-border-strong bg-success/10">
+                  <CheckCircle className="h-6 w-6 text-success" />
+                </span>
+                <h4 className="font-display text-xl font-semibold text-card-foreground">
+                  Mensagem enviada
                 </h4>
-                <p className="text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Recebemos sua mensagem e entraremos em contato em breve.
                 </p>
-                <Button 
-                  variant="outline" 
-                  onClick={() => setIsSubmitted(false)}
-                >
-                  Enviar Nova Mensagem
+                <Button variant="outline" onClick={() => setIsSubmitted(false)}>
+                  Enviar nova mensagem
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-card-foreground mb-2">
-                      Nome Completo *
+              <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate={false}>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground"
+                    >
+                      Nome completo *
                     </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      placeholder="Seu nome completo"
-                      required
-                      className="w-full"
-                    />
+                    <Input id="name" name="name" type="text" placeholder="Seu nome completo" required />
                   </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-card-foreground mb-2">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground"
+                    >
                       E-mail *
                     </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="seu@email.com"
-                      required
-                      className="w-full"
-                    />
+                    <Input id="email" name="email" type="email" placeholder="seu@email.com" required />
                   </div>
                 </div>
 
-                <div>
-                  <label htmlFor="whatsapp" className="block text-sm font-medium text-card-foreground mb-2">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="whatsapp"
+                    className="block text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground"
+                  >
                     WhatsApp
                   </label>
-                  <Input
-                    id="whatsapp"
-                    name="whatsapp"
-                    type="tel"
-                    placeholder="(11) 99999-9999"
-                    className="w-full"
-                  />
+                  <Input id="whatsapp" name="whatsapp" type="tel" placeholder="(11) 99999-9999" />
                 </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-card-foreground mb-2">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground"
+                  >
                     Mensagem *
                   </label>
                   <Textarea
@@ -217,22 +202,18 @@ const Contact = () => {
                     name="message"
                     placeholder="Descreva sua situação jurídica com detalhes..."
                     required
-                    className="w-full min-h-[120px]"
+                    className="min-h-[120px]"
                   />
                 </div>
 
-                <Button 
-                  type="submit" 
-                  variant="destructive" 
-                  size="lg" 
-                  className="w-full text-base"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Enviando..." : "Enviar Mensagem"}
+                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                  <Send className="h-4 w-4" />
+                  {isSubmitting ? "Enviando..." : "Enviar mensagem"}
                 </Button>
 
-                <p className="text-xs text-muted-foreground text-center">
-                  Ao enviar esta mensagem, você concorda com nossos termos de uso e política de privacidade.
+                <p className="text-center text-xs text-muted-foreground">
+                  Ao enviar esta mensagem, você concorda com nossos termos de uso e política de
+                  privacidade.
                 </p>
               </form>
             )}

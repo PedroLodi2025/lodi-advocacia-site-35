@@ -1,24 +1,23 @@
-import { useLocation } from "wouter";
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
-  const [location] = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location
-    );
-  }, [location]);
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="flex min-h-screen items-center justify-center px-4">
       <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+        <p className="eyebrow">Erro 404</p>
+        <h1 className="mt-4 font-display text-4xl font-semibold text-foreground lg:text-5xl">
+          Página não encontrada
+        </h1>
+        <div className="rule-gold mx-auto mt-6" />
+        <p className="mx-auto mt-6 max-w-md text-sm text-muted-foreground">
+          O endereço acessado não existe ou foi movido. Retorne à página inicial para continuar
+          navegando.
+        </p>
+        <Button className="mt-8" onClick={() => (window.location.href = "/")}>
+          <ArrowLeft className="h-4 w-4" />
+          Voltar ao início
+        </Button>
       </div>
     </div>
   );

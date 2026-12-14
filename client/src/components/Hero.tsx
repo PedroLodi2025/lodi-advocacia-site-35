@@ -1,118 +1,134 @@
 import { Button } from "@/components/ui/button";
-import { Play } from "lucide-react";
+import { ArrowRight, MessageCircle, Scale, ShieldCheck } from "lucide-react";
 
 const Hero = () => {
   const scrollToContact = () => {
-    console.log("Botão 'Fale com um Advogado' clicado");
-    const element = document.getElementById("contact");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      console.log("Navegando para seção de contato");
-    } else {
-      console.error("Elemento #contact não encontrado");
-    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const openChatvolt = () => {
+    window.open("https://chatvolt.ai/@assistentelodi", "_blank", "noopener,noreferrer");
+  };
+
+  const metrics = [
+    { value: "+20", label: "Anos de experiência" },
+    { value: "Inúmeros", label: "Casos atendidos" },
+    { value: "OAB/SP", label: "210.428" },
+  ];
+
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-background via-background to-secondary">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(45_95%_60%_/_0.1),transparent_70%)]" />
-      
-      <div className="container mx-auto px-4 py-20 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
-          <div className="text-center lg:text-left space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                <span className="text-foreground">Atuação Jurídica</span>
-                <br />
-                <span className="text-primary">Especializada</span>
+    <section
+      id="hero"
+      className="relative isolate flex items-center overflow-hidden pb-14 pt-28 lg:min-h-[88svh] lg:pb-20 lg:pt-32"
+    >
+      {/* Fundo institucional */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-no-repeat"
+        style={{
+          backgroundImage: "url('/images/themis-hero.webp')",
+          backgroundPosition: "50% 0%",
+          opacity: "var(--hero-bg-opacity)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#09090B]/90 via-[#09090B]/40 to-transparent"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#09090B] to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_0%,hsl(var(--primary)/0.12),transparent_55%),radial-gradient(ellipse_at_100%_100%,hsl(var(--primary)/0.06),transparent_50%)]"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
+      <div className="container">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+          {/* Apresentação */}
+          <div className="animate-fade-up space-y-7 text-center lg:text-left">
+            <div className="space-y-5">
+              <p className="eyebrow">Advocacia · OAB/SP 210.428</p>
+
+              <h1 className="text-4xl leading-[1.08] text-foreground sm:text-5xl lg:text-6xl">
+                Atuação jurídica
+                <span className="block text-primary">especializada</span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                nas Áreas de <span className="text-primary font-semibold">Direito Bancário</span>, 
-                <span className="text-primary font-semibold"> Direito do Trabalho</span>, 
-                <span className="text-primary font-semibold"> Direito de Família</span> e 
-                <span className="text-primary font-semibold"> Direito do Consumidor</span>
+
+              <div className="rule-gold mx-auto lg:mx-0" />
+
+              <p className="mx-auto max-w-xl text-base text-muted-foreground lg:mx-0 lg:text-lg">
+                Direito <strong className="font-semibold text-foreground">Bancário</strong>,{" "}
+                <strong className="font-semibold text-foreground">do Trabalho</strong>,{" "}
+                <strong className="font-semibold text-foreground">de Família</strong> e{" "}
+                <strong className="font-semibold text-foreground">do Consumidor</strong>.
               </p>
-            </div>
-            
-            <div className="max-w-2xl">
-              <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-                O escritório Lodi Advocacia atua com responsabilidade e conhecimento técnico em casos 
-                envolvendo bloqueios bancários, relações de trabalho, proteção familiar e defesa do consumidor.
+
+              <p className="mx-auto max-w-xl text-sm text-muted-foreground lg:mx-0 lg:text-base">
+                O escritório Lodi Advocacia atua com responsabilidade e conhecimento técnico em casos
+                envolvendo bloqueios bancários, relações de trabalho, proteção familiar e defesa do
+                consumidor.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start relative z-10">
-              <Button 
-                size="lg" 
-                className="text-base font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer shadow-lg border-none relative z-20"
-                onClick={scrollToContact}
-                type="button"
-                style={{ pointerEvents: 'auto' }}
-              >
-                🔴 Fale com um Advogado
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <Button size="lg" onClick={scrollToContact} type="button">
+                Fale com um advogado
+                <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button 
-                size="lg" 
-                className="text-base font-semibold bg-green-600 hover:bg-green-700 text-white cursor-pointer shadow-lg border-none relative z-20"
-                onClick={() => {
-                  console.log("Botão Atendimento Online clicado");
-                  window.open("https://chatvolt.ai/@assistentelodi", "_blank");
-                }}
-                type="button"
-                style={{ pointerEvents: 'auto' }}
-              >
-                🟢 Atendimento Online
+              <Button size="lg" variant="outline" onClick={openChatvolt} type="button">
+                <MessageCircle className="h-4 w-4" />
+                Atendimento online
               </Button>
             </div>
 
-            {/* Social proof */}
-            <div className="flex items-center justify-center lg:justify-start space-x-6 pt-8">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">+20</div>
-                <div className="text-sm text-muted-foreground">Anos de Experiência</div>
-              </div>
-              <div className="w-px h-12 bg-border" />
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">Inúmeros</div>
-                <div className="text-sm text-muted-foreground">Casos Atendidos</div>
-              </div>
-              <div className="w-px h-12 bg-border" />
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">OAB/SP</div>
-                <div className="text-sm text-muted-foreground">210.428</div>
-              </div>
-            </div>
+            <dl className="grid grid-cols-3 gap-4 border-t border-border pt-8 lg:max-w-lg">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="space-y-1 text-center lg:text-left">
+                  <dt className="sr-only">{metric.label}</dt>
+                  <dd className="font-display text-2xl font-semibold text-primary lg:text-3xl">
+                    {metric.value}
+                  </dd>
+                  <dd className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                    {metric.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* Video Section */}
-          <div className="relative">
-            <div className="relative bg-card rounded-2xl p-6 shadow-2xl border border-border">
-              <div className="aspect-video bg-muted rounded-xl relative overflow-hidden">
+          {/* Vídeo institucional */}
+          <div className="animate-fade-in relative">
+            <div className="panel overflow-hidden p-2.5 shadow-lg lg:p-3">
+              <div className="relative aspect-video overflow-hidden rounded-sm bg-muted">
                 <iframe
-                  className="absolute inset-0 w-full h-full rounded-xl"
+                  className="absolute inset-0 h-full w-full"
                   src="https://www.youtube.com/embed/qYafoUPdklQ?si=4hhwuMAHU2xtLSIg"
-                  title="Vídeo Institucional - Lodi Advocacia"
+                  title="Vídeo institucional — Lodi Advocacia"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />
               </div>
-              
-              <div className="mt-4 text-center">
-                <h3 className="text-lg font-semibold text-card-foreground">
-                  Conheça o Dr. Pedro Lodi
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  Vídeo institucional - OAB/SP 210.428
-                </p>
+
+              <div className="flex items-start gap-3 px-3 pb-1 pt-4">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border-strong bg-primary/10">
+                  <Scale className="h-4 w-4 text-primary" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-card-foreground">
+                    Conheça o Dr. Pedro Lodi
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Vídeo institucional · OAB/SP 210.428
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Floating elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-xl" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-accent/20 rounded-full blur-xl" />
+            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              <span>Atendimento sigiloso e personalizado</span>
+            </div>
           </div>
         </div>
       </div>
