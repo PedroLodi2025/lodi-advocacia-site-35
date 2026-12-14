@@ -7,6 +7,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import AdminPanel from "./pages/AdminPanel";
+import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -20,6 +21,7 @@ const App = () => (
         <Route path="/admin">
           {() => <ProtectedRoute component={AdminPanel} />}
         </Route>
+        <Route path="/privacidade" component={Privacy} />
         <Route>
           <NotFound />
         </Route>

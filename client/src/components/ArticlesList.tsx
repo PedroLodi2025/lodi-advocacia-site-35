@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Calendar, ImageOff, MessageCircle, Scale } from "lucide-react";
 import { getArticles, type Article } from "@/lib/articles";
+import { isUnavailableLegalAreaUrl, siteConfig } from "@/lib/siteConfig";
 
 /**
  * Área de mídia padronizada: altura fixa, imagem em `object-cover` e queda
@@ -55,7 +56,7 @@ const ArticlesList = () => {
   };
 
   const handleButtonClick = (article: Article) => {
-    if (article.url) {
+    if (article.url && !isUnavailableLegalAreaUrl(article.url)) {
       window.open(article.url, "_blank", "noopener,noreferrer");
       return;
     }
@@ -136,14 +137,20 @@ const ArticlesList = () => {
                     {article.description}
                   </p>
 
-                  <Button
-                    variant="outline"
-                    className="mt-auto w-full justify-between"
-                    onClick={() => handleButtonClick(article)}
-                  >
-                    {article.button_text}
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-institutional group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Button>
+                  {article.url && isUnavailableLegalAreaUrl(article.url) ? (
+                    <p className="mt-auto border-t border-border pt-4 text-xs text-muted-foreground">
+                      Link externo temporariamente indisponível.
+                    </p>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      className="mt-auto w-full justify-between"
+                      onClick={() => handleButtonClick(article)}
+                    >
+                      {article.button_text}
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-institutional group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Button>
+                  )}
                 </div>
               </article>
             ))}
@@ -152,23 +159,23 @@ const ArticlesList = () => {
 
         <div className="mt-16 rounded-lg border border-border bg-card p-8 text-center shadow-md lg:mt-20 lg:p-12">
           <h3 className="font-display text-2xl font-semibold text-foreground lg:text-3xl">
-            Precisa de orientação jurídica especializada?
+            Precisa de orientação jurídica?
           </h3>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground lg:text-base">
-            Nossa equipe está pronta para analisar seu caso e oferecer as melhores soluções jurídicas.
-            Entre em contato conosco para uma consulta personalizada.
+            Fale com o escritório para apresentar sua dúvida e receber informações sobre os próximos passos
+            possíveis.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button size="lg" onClick={scrollToContact}>
-              Consultar advogado
+              Entrar em contato
             </Button>
             <Button
               variant="outline"
               size="lg"
-              onClick={() => window.open("https://chatvolt.ai/@assistentelodi", "_blank", "noopener,noreferrer")}
+              onClick={() => window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer")}
             >
               <MessageCircle className="h-4 w-4" />
-              Assistência online
+              Atendimento automatizado ({siteConfig.channels.automated.providerName})
             </Button>
           </div>
         </div>

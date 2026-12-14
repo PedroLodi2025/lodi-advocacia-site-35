@@ -1,4 +1,6 @@
 import { Separator } from "@/components/ui/separator";
+import { Link } from "wouter";
+import { siteConfig } from "@/lib/siteConfig";
 
 const LOGO_SRC = "/lodi-logo-transparent.png";
 
@@ -19,16 +21,16 @@ const Footer = () => {
                 className="h-14 w-auto"
               />
               <div>
-                <p className="font-display text-xl font-semibold text-card-foreground">Lodi Advocacia</p>
+                <p className="font-display text-xl font-semibold text-card-foreground">{siteConfig.brand.name}</p>
                 <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                  OAB/SP 210.428
+                  {siteConfig.brand.oab}
                 </p>
               </div>
             </div>
 
             <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Escritório especializado em Direito Bancário, Direito do Trabalho, Direito de Família e
-              Direito do Consumidor, atuando com ética, responsabilidade e conhecimento técnico.
+              Advocacia em Direito Bancário, Direito do Trabalho, Direito de Família e Direito do Consumidor,
+              com comunicação ética, clara e responsável.
             </p>
 
             <p className="mt-5 border-l-2 border-primary/60 pl-4 font-display text-base italic text-primary">
@@ -44,11 +46,19 @@ const Footer = () => {
             <dl className="mt-5 space-y-4 text-sm">
               <div>
                 <dt className="text-muted-foreground">WhatsApp</dt>
-                <dd className="text-card-foreground">(19) 99939-1285</dd>
+                <dd>
+                  <a className="text-card-foreground hover:text-primary" href={siteConfig.channels.whatsapp.url}>
+                    {siteConfig.channels.whatsapp.display}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">E-mail</dt>
-                <dd className="text-card-foreground">contato@lodiadvocacia.com.br</dd>
+                <dd>
+                  <a className="text-card-foreground hover:text-primary" href={siteConfig.channels.email.url}>
+                    {siteConfig.channels.email.address}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Site</dt>
@@ -66,19 +76,21 @@ const Footer = () => {
               <div>
                 <dt className="text-muted-foreground">Escritório</dt>
                 <dd className="leading-relaxed text-card-foreground">
-                  Rua Gal. Luiz F. de Matos, 3338
+                  {siteConfig.address.street}
                   <br />
-                  Jardim Roma
+                  {siteConfig.address.neighborhood}
                   <br />
-                  Pirassununga/SP
+                  {siteConfig.address.city}
                 </dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Atendimento</dt>
                 <dd className="text-card-foreground">
-                  Segunda à Sexta: 8h às 18h
-                  <br />
-                  Sábado: 8h às 12h
+                  {siteConfig.address.hours.map((hour) => (
+                    <span key={hour} className="block">
+                      {hour}
+                    </span>
+                  ))}
                 </dd>
               </div>
             </dl>
@@ -93,27 +105,32 @@ const Footer = () => {
               © {new Date().getFullYear()} Lodi Advocacia. Todos os direitos reservados.
             </p>
             <p className="text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">Dr. Pedro Henrique M. Lodi</span> — OAB/SP
-              210.428
+              <span className="font-medium text-foreground">{siteConfig.brand.lawyer}</span> — {siteConfig.brand.oab}
             </p>
           </div>
 
           <div className="flex items-center gap-4 text-sm">
-            <a href="#privacy" className="text-muted-foreground transition-colors duration-200 ease-institutional hover:text-primary">
+            <Link href="/privacidade" className="text-muted-foreground transition-colors duration-200 ease-institutional hover:text-primary">
               Política de Privacidade
-            </a>
-            <span aria-hidden="true" className="text-border">|</span>
-            <a href="#terms" className="text-muted-foreground transition-colors duration-200 ease-institutional hover:text-primary">
-              Termos de Uso
-            </a>
+            </Link>
+            {siteConfig.channels.socialNetworks.length > 0 ? (
+              <>
+                <span aria-hidden="true" className="text-border">|</span>
+                {siteConfig.channels.socialNetworks.map((network) => (
+                  <a key={network.label} href={network.url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary">
+                    {network.label}
+                  </a>
+                ))}
+              </>
+            ) : null}
           </div>
         </div>
 
         <div className="mt-8 border-t border-border pt-6">
           <p className="text-center text-xs leading-relaxed text-muted-foreground">
-            Este site está em conformidade com o Código de Ética e Disciplina da OAB. As informações
-            aqui contidas têm caráter meramente informativo e não constituem consultoria jurídica. Para
-            orientação específica sobre seu caso, consulte diretamente nosso escritório.
+            As informações deste site têm caráter informativo e não substituem a análise das circunstâncias
+            concretas de uma situação jurídica. A comunicação profissional deve observar as normas aplicáveis à
+            advocacia.
           </p>
         </div>
       </div>

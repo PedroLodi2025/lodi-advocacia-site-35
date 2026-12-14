@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown, LogOut, Menu, Settings, User, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocation } from "wouter";
+import { siteConfig } from "@/lib/siteConfig";
 
 const LOGO_SRC = "/lodi-logo-transparent.png";
 
@@ -13,12 +14,7 @@ const Header = () => {
   const { user, signOut } = useAuth();
   const [, setLocation] = useLocation();
 
-  const services = [
-    { name: "Direito Bancário", url: "https://bancos.lodiadvocacia.com.br" },
-    { name: "Direito do Trabalho", url: "https://trabalhista.lodiadvocacia.com.br" },
-    { name: "Direito de Família", url: "https://familia.lodiadvocacia.com.br" },
-    { name: "Direito do Consumidor", url: "https://consumidor.lodiadvocacia.com.br" },
-  ];
+  const services = siteConfig.legalAreas;
 
   const navItems = [
     { label: "Início", target: "hero" },
@@ -98,10 +94,10 @@ const Header = () => {
             />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="font-display text-lg font-semibold tracking-tight text-foreground lg:text-xl">
-                Dr. Pedro H.M. Lodi
+                {siteConfig.brand.lawyer}
               </span>
               <span className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                OAB/SP 210.428
+                {siteConfig.brand.oab}
               </span>
             </span>
           </button>
@@ -152,20 +148,15 @@ const Header = () => {
               >
                 <div className="overflow-hidden rounded-lg border border-border bg-popover p-1.5 shadow-lg">
                   {services.map((service) => (
-                    <a
-                      key={service.name}
-                      href={service.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-sm px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
-                      onClick={(event) => {
-                        event.preventDefault();
-                        window.open(service.url, "_blank", "noopener,noreferrer");
-                      }}
+                    <button
+                      key={service.key}
+                      type="button"
+                      className="flex w-full items-center justify-between rounded-sm px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
+                      onClick={() => scrollToSection(service.internalSection)}
                     >
-                      {service.name}
+                      {service.label}
                       <ChevronDown className="h-3.5 w-3.5 -rotate-90 opacity-50" />
-                    </a>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -235,10 +226,10 @@ const Header = () => {
             <img src={LOGO_SRC} alt="" width={330} height={403} className="h-12 w-auto" />
             <span className="flex flex-col leading-tight">
               <span className="font-display text-base font-semibold text-foreground">
-                Dr. Pedro H.M. Lodi
+                {siteConfig.brand.lawyer}
               </span>
               <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                Lodi Advocacia · OAB/SP 210.428
+                {siteConfig.brand.name} · {siteConfig.brand.oab}
               </span>
             </span>
           </div>
@@ -263,15 +254,14 @@ const Header = () => {
             </p>
             <ul className="mt-2 space-y-0.5">
               {services.map((service) => (
-                <li key={service.name}>
-                  <a
-                    href={service.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block rounded-sm px-3 py-3 text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
+                <li key={service.key}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(service.internalSection)}
+                    className="block w-full rounded-sm px-3 py-3 text-left text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
                   >
-                    {service.name}
-                  </a>
+                    {service.label}
+                  </button>
                 </li>
               ))}
             </ul>

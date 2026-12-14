@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Link } from "wouter";
+import { siteConfig } from "@/lib/siteConfig";
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,7 +20,7 @@ const Contact = () => {
     const formData = new FormData(form);
 
     try {
-      const response = await fetch("https://formspree.io/f/xdkdkevp", {
+      const response = await fetch(siteConfig.channels.formspree.endpoint, {
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
@@ -48,26 +50,26 @@ const Contact = () => {
   const channels = [
     {
       icon: Phone,
-      label: "WhatsApp",
-      value: "(19) 99939-1285",
-      hint: "Atendimento rápido e direto",
+      label: siteConfig.channels.whatsapp.label,
+      value: siteConfig.channels.whatsapp.display,
+      hint: "Canal de contato com o escritório",
     },
     {
       icon: Mail,
       label: "E-mail",
-      value: "contato@lodiadvocacia.com.br",
-      hint: "Resposta em até 24h",
+      value: siteConfig.channels.email.address,
+      hint: "Canal de contato profissional",
     },
     {
       icon: MapPin,
       label: "Endereço",
-      value: "Rua Gal. Luiz F. de Matos, 3338 — Jardim Roma, Pirassununga/SP",
+      value: `${siteConfig.address.street} — ${siteConfig.address.neighborhood}, ${siteConfig.address.city}`,
       hint: "Atendimento presencial com agendamento",
     },
     {
       icon: Clock,
       label: "Horário de atendimento",
-      value: "Segunda à Sexta: 8h às 18h · Sábado: 8h às 12h",
+      value: siteConfig.address.hours.join(" · "),
       hint: "Fuso horário de Brasília",
     },
   ];
@@ -82,8 +84,7 @@ const Contact = () => {
           </h2>
           <div className="rule-gold mx-auto mt-6" />
           <p className="mt-6 text-base text-muted-foreground lg:text-lg">
-            Pronto para resolver sua questão jurídica? Entre em contato conosco e receba orientação
-            especializada.
+            Para apresentar uma dúvida, escolha um canal de contato e descreva brevemente a situação.
           </p>
         </header>
 
@@ -118,20 +119,20 @@ const Contact = () => {
                 size="lg"
                 className="w-full"
                 onClick={() =>
-                  window.open("https://chatvolt.ai/@assistentelodi", "_blank", "noopener,noreferrer")
+                  window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer")
                 }
               >
                 <MessageCircle className="h-4 w-4" />
-                Atendimento online
+                Atendimento automatizado ({siteConfig.channels.automated.providerName})
               </Button>
               <Button
                 size="lg"
                 variant="success"
                 className="w-full"
-                onClick={() => window.open("https://wa.me/5519999391285", "_blank", "noopener,noreferrer")}
+                onClick={() => window.open(siteConfig.channels.whatsapp.url, "_blank", "noopener,noreferrer")}
               >
                 <Phone className="h-4 w-4" />
-                WhatsApp
+                WhatsApp — contato humano
               </Button>
             </div>
           </div>
@@ -212,8 +213,11 @@ const Contact = () => {
                 </Button>
 
                 <p className="text-center text-xs text-muted-foreground">
-                  Ao enviar esta mensagem, você concorda com nossos termos de uso e política de
-                  privacidade.
+                  Ao enviar esta mensagem, você declara estar ciente da nossa{" "}
+                  <Link href="/privacidade" className="text-primary underline-offset-4 hover:underline">
+                    Política de Privacidade
+                  </Link>
+                  .
                 </p>
               </form>
             )}

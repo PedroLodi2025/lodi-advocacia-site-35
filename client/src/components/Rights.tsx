@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Check, MessageCircle, Scale, Shield, Users, Home } from "lucide-react";
+import { siteConfig } from "@/lib/siteConfig";
 
 const Rights = () => {
   const rights = [
@@ -7,29 +8,29 @@ const Rights = () => {
       icon: Shield,
       title: "Situações Comuns no Dia a Dia",
       description:
-        "Bloqueios bancários indevidos, problemas trabalhistas, questões de consumo e disputas familiares podem ser resolvidos com orientação jurídica adequada.",
+        "Bloqueios bancários, relações de trabalho, questões de consumo e temas familiares podem exigir análise das circunstâncias e da legislação aplicável.",
       examples: ["Penhora incorreta", "Demissão irregular", "Cobrança abusiva", "Pensão alimentícia"],
     },
     {
       icon: Users,
       title: "Proteção Legal ao Consumidor e Trabalhador",
       description:
-        "Você tem direitos garantidos por lei que devem ser respeitados por empresas e empregadores. Conheça e exerça seus direitos.",
+        "A legislação estabelece direitos nas relações de consumo e de trabalho. Conheça as regras aplicáveis à sua situação.",
       examples: ["CDC - Código de Defesa", "CLT - Direitos Trabalhistas", "Assédio no trabalho", "Produtos defeituosos"],
     },
     {
       icon: Home,
       title: "Medidas Legais em Casos Familiares",
       description:
-        "Questões familiares delicadas requerem tratamento especializado, sempre priorizando o bem-estar de todos os envolvidos, especialmente crianças.",
+        "Questões familiares delicadas requerem atenção cuidadosa às circunstâncias e aos interesses das pessoas envolvidas.",
       examples: ["Guarda compartilhada", "Pensão alimentícia", "BPC para autistas", "União estável"],
     },
     {
       icon: Scale,
       title: "A Importância da Assessoria Jurídica",
       description:
-        "Ter um advogado de confiança é fundamental para proteger seus interesses e garantir que seus direitos sejam respeitados em todas as situações.",
-      examples: ["Análise preventiva", "Orientação especializada", "Defesa estratégica", "Acompanhamento contínuo"],
+        "A orientação de um advogado pode contribuir para compreender direitos, deveres e alternativas jurídicas em cada situação.",
+      examples: ["Análise do caso", "Orientação jurídica", "Esclarecimento de dúvidas", "Acompanhamento do caso"],
     },
   ];
 
@@ -38,7 +39,7 @@ const Rights = () => {
   };
 
   return (
-    <section className="section-y">
+    <section id="rights" className="section-y scroll-mt-24">
       <div className="container">
         <header className="mx-auto mb-14 max-w-3xl text-center lg:mb-20">
           <p className="eyebrow mb-4">Informação jurídica</p>
@@ -47,8 +48,8 @@ const Rights = () => {
           </h2>
           <div className="rule-gold mx-auto mt-6" />
           <p className="mt-6 text-base text-muted-foreground lg:text-lg">
-            Conhecimento é poder. Saiba como proteger seus direitos e quando buscar orientação jurídica
-            especializada.
+            Conteúdo informativo para compreender situações jurídicas e identificar quando buscar orientação
+            profissional.
           </p>
         </header>
 
@@ -91,23 +92,23 @@ const Rights = () => {
             <Scale className="h-5 w-5 text-primary" />
           </span>
           <h3 className="mt-6 font-display text-2xl font-semibold text-foreground lg:text-3xl">
-            Seus direitos precisam de proteção
+            Informação para sua decisão
           </h3>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground lg:text-base">
-            Não espere que um problema se agrave. A orientação jurídica preventiva pode evitar
-            complicações futuras e proteger seus interesses.
+            A orientação jurídica pode ajudar a compreender documentos, alternativas e próximos passos antes de
+            uma decisão.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button size="lg" onClick={scrollToContact}>
-              Consulte seus direitos
+              Fale com o escritório
             </Button>
             <Button
               size="lg"
               variant="outline"
-              onClick={() => window.open("https://chatvolt.ai/@assistentelodi", "_blank", "noopener,noreferrer")}
+              onClick={() => window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer")}
             >
               <MessageCircle className="h-4 w-4" />
-              Orientação online
+              Atendimento automatizado ({siteConfig.channels.automated.providerName})
             </Button>
           </div>
         </div>

@@ -81,7 +81,7 @@ describe('S2-C — Arquitetura estática consolidada', () => {
     assert.strictEqual(scripts.check, 'tsc');
     assert.strictEqual(
       scripts.test,
-      'npm run test:deterministic && npm run test:auth && npm run test:arch',
+      'npm run test:deterministic && npm run test:auth && npm run test:arch && npm run test:content',
     );
   });
 

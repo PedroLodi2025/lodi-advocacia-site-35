@@ -12,37 +12,37 @@ const Experience = () => {
       icon: BookOpen,
       title: "Constante Atualização Jurídica",
       description:
-        "Mantemos-nos sempre atualizados com as mudanças legislativas e jurisprudenciais para melhor defendê-lo.",
+        "Acompanhamos mudanças legislativas e entendimentos jurídicos relevantes para orientar cada atendimento.",
     },
     {
       icon: Target,
-      title: "Atuação Multissetorial Estratégica",
+      title: "Atuação em diferentes áreas",
       description:
-        "Nossa experiência diversificada permite uma visão ampla e estratégica para resolver seus problemas jurídicos.",
+        "O escritório reúne informações e experiência em áreas jurídicas relacionadas ao cotidiano de pessoas e empresas.",
     },
     {
       icon: Shield,
       title: "Compromisso com Ética e Clareza",
       description:
-        "Transparência total em todos os processos, mantendo você informado a cada etapa do seu caso.",
+        "A comunicação busca ser clara sobre as informações disponíveis e os próximos passos de cada atendimento.",
     },
   ];
 
   const stats = [
     {
       value: "20+",
-      label: "Anos de experiência",
-      detail: "Mais de uma década defendendo os direitos dos cidadãos",
+      label: "Anos de atuação",
+      detail: "Experiência jurídica informada pelo escritório",
     },
     {
-      value: "Inúmeros",
-      label: "Casos atendidos",
-      detail: "Centenas de famílias e empresas assistidas com sucesso",
+      value: "Presencial",
+      label: "Atendimento em Pirassununga",
+      detail: "Com possibilidade de atendimento online",
     },
     {
-      value: "Alta",
-      label: "Taxa de sucesso",
-      detail: "Excelência comprovada na resolução de casos",
+      value: "Nacional",
+      label: "Âmbito de atendimento",
+      detail: "Atendimento presencial e online em âmbito nacional",
     },
   ];
 
@@ -56,8 +56,8 @@ const Experience = () => {
           </h2>
           <div className="rule-gold mx-auto mt-6" />
           <p className="mt-6 text-base text-muted-foreground lg:text-lg">
-            Mais de uma década dedicada à advocacia, com foco na defesa dos direitos fundamentais e na
-            busca pela justiça em cada caso atendido.
+            Mais de 20 anos de atuação jurídica, com atendimento presencial em Pirassununga/SP e atendimento
+            online em âmbito nacional.
           </p>
         </header>
 
