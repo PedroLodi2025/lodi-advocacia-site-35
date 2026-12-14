@@ -14,13 +14,17 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "tsc",
-    "test": "npm run test:deterministic && npm run test:auth && npm run test:arch && npm run test:content",
+    "test": "npm run test:deterministic && npm run test:auth && npm run test:arch && npm run test:content && npm run test:media && npm run test:media-security && npm run test:worker",
     "test:deterministic": "node --test-reporter spec --import tsx --test tests/security.test.ts",
     "test:auth": "node --experimental-test-module-mocks --test-reporter spec --import tsx --test tests/auth-state.test.ts",
     "test:rules": "bash scripts/test-rules.sh",
     "test:arch": "node --test-reporter spec --import tsx --test tests/architecture.test.ts",
     "test:content": "node --test-reporter spec --import tsx --test tests/content.test.ts",
-    "check:tests": "tsc -p tsconfig.tests.json"
+    "test:media": "node --test-reporter spec --import tsx --test tests/media-upload.test.ts",
+    "test:media-security": "node --test-reporter spec --import tsx --test tests/media-security.test.ts",
+    "check:tests": "tsc -p tsconfig.tests.json",
+    "check:worker": "tsc -p worker/tsconfig.json",
+    "test:worker": "node --test-reporter spec --import tsx --test worker/tests/*.test.ts"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.3",

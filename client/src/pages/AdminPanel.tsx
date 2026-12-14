@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Edit, Trash2, Users, FileText, ImageOff, LogOut } from 'lucide-react';
 import { getArticles, createArticle, updateArticle, deleteArticle, Article } from '@/lib/articles';
+import ArticleImageUpload from '@/components/admin/ArticleImageUpload';
 
 interface Profile {
   id: string;
@@ -313,47 +314,10 @@ const AdminPanel = () => {
                     </div>
                   </div>
                   
-                  <div className="space-y-2">
-                    <Label htmlFor="imageUrl">URL da Imagem (opcional)</Label>
-                    <Input
-                      id="imageUrl"
-                      type="url"
-                      value={newArticle.image_url || ''}
-                      onChange={(e) => setNewArticle({...newArticle, image_url: e.target.value})}
-                      placeholder="https://i.imgur.com/exemplo.jpg (use URL direta da imagem)"
-                    />
-                    <p className="text-sm text-muted-foreground">
-                      Use URLs diretas de imagem (JPG, PNG, WebP). Para Imgur, use links que começam com i.imgur.com
-                    </p>
-                    {newArticle.image_url && (
-                      <div className="mt-2">
-                        <div className="flex h-[200px] w-[400px] max-w-full items-center justify-center overflow-hidden rounded-sm border border-border bg-muted">
-                          <img 
-                            src={newArticle.image_url} 
-                            alt="Preview" 
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                              const placeholder = e.currentTarget.nextElementSibling as HTMLElement;
-                              if (placeholder) placeholder.style.display = 'flex';
-                            }}
-                          />
-                          <div
-                            className="flex h-full w-full items-center justify-center text-muted-foreground"
-                            style={{ display: 'none' }}
-                          >
-                            <span className="flex items-center gap-2 text-xs">
-                              <ImageOff className="h-4 w-4" />
-                              URL inválida
-                            </span>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Preview: 400x200px (tamanho final no site)
-                        </p>
-                      </div>
-                    )}
-                  </div>
+                  <ArticleImageUpload
+                    value={newArticle.image_url}
+                    onChange={(image_url) => setNewArticle({ ...newArticle, image_url })}
+                  />
                   <Button type="submit" className="w-full md:w-auto">
                     Criar Artigo
                   </Button>
@@ -433,46 +397,10 @@ const AdminPanel = () => {
                                 />
                               </div>
                             </div>
-                            <div className="space-y-2">
-                              <Label>URL da Imagem (opcional)</Label>
-                              <Input
-                                type="url"
-                                value={editingArticle.image_url || ''}
-                                onChange={(e) => setEditingArticle({...editingArticle, image_url: e.target.value})}
-                                placeholder="https://exemplo.com/imagem.jpg"
-                              />
-                              <p className="text-sm text-muted-foreground">
-                                Use URLs diretas de imagem (JPG, PNG, WebP). Para Imgur, use links que começam com i.imgur.com
-                              </p>
-                              {editingArticle.image_url && (
-                                <div className="mt-2">
-                                  <div className="flex h-[200px] w-[400px] max-w-full items-center justify-center overflow-hidden rounded-sm border border-border bg-muted">
-                                    <img 
-                                      src={editingArticle.image_url} 
-                                      alt="Preview" 
-                                      className="w-full h-full object-cover"
-                                      onError={(e) => {
-                                        e.currentTarget.style.display = 'none';
-                                        const placeholder = e.currentTarget.nextElementSibling as HTMLElement;
-                                        if (placeholder) placeholder.style.display = 'flex';
-                                      }}
-                                    />
-                                    <div
-                                      className="h-full w-full items-center justify-center text-muted-foreground"
-                                      style={{ display: 'none' }}
-                                    >
-                                      <span className="flex items-center gap-2 text-xs">
-                                        <ImageOff className="h-4 w-4" />
-                                        URL inválida
-                                      </span>
-                                    </div>
-                                  </div>
-                                  <p className="text-xs text-muted-foreground mt-1">
-                                    Preview: 400x200px (tamanho final no site)
-                                  </p>
-                                </div>
-                              )}
-                            </div>
+                            <ArticleImageUpload
+                              value={editingArticle.image_url || ''}
+                              onChange={(image_url) => setEditingArticle({ ...editingArticle, image_url })}
+                            />
                             <div className="flex space-x-2">
                               <Button type="submit" size="sm">Salvar</Button>
                               <Button type="button" variant="outline" size="sm" onClick={() => setEditingArticle(null)}>

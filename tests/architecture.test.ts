@@ -71,6 +71,10 @@ describe('S2-C — Arquitetura estática consolidada', () => {
       'test:deterministic',
       'test:auth',
       'test:rules',
+      'check:worker',
+      'test:worker',
+      'test:media',
+      'test:media-security',
     ]) {
       assert.strictEqual(typeof scripts[name], 'string', `script ausente: ${name}`);
     }
@@ -81,7 +85,7 @@ describe('S2-C — Arquitetura estática consolidada', () => {
     assert.strictEqual(scripts.check, 'tsc');
     assert.strictEqual(
       scripts.test,
-      'npm run test:deterministic && npm run test:auth && npm run test:arch && npm run test:content',
+      'npm run test:deterministic && npm run test:auth && npm run test:arch && npm run test:content && npm run test:media && npm run test:media-security && npm run test:worker',
     );
   });
 

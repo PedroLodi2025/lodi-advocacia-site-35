@@ -1,0 +1,21 @@
+name = "lodiadvocacia-media-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-14"
+
+# This template is intentionally disabled and is not a deployable production binding.
+[vars]
+MEDIA_API_ENABLED = "false"
+FIREBASE_PROJECT_ID = "lodiadvocacia-79fd5"
+ALLOWED_ORIGINS = "http://localhost:5173"
+ADMIN_EMERGENCY_BLOCK_UIDS = ""
+UPLOAD_RATE_LIMIT = "20"
+UPLOAD_RATE_WINDOW_SECONDS = "60"
+
+# Configure a real binding only in the Cloudflare account after a separate approval.
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "lodiadvocacia-media-local"
+# This is a local-only name. It is not the production bucket.
+
+# Production activation is intentionally absent. Configure the custom hostname
+# media.lodiadvocacia.com.br and the production variables only after separate approval.

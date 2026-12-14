@@ -1,0 +1,10 @@
+export const MAX_INPUT_BYTES = 10 * 1024 * 1024;
+export const MAX_STORED_BYTES = 1 * 1024 * 1024;
+export const MAX_DECODE_PIXELS = 40_000_000;
+export const MAX_OUTPUT_SIDE = 1_600;
+export const MAX_STORED_IMAGE_SIDE = MAX_OUTPUT_SIDE;
+export const DEFAULT_CLOCK_SKEW_SECONDS = 60;
+export const DEFAULT_JWKS_CACHE_TTL_SECONDS = 60 * 60;
+export const ARTICLES_PREFIX = 'artigos/';
+export const DEFAULT_UPLOAD_RATE_LIMIT = 20;
+export const DEFAULT_UPLOAD_RATE_WINDOW_SECONDS = 60;
