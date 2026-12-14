@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { CheckCircle, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Link } from "wouter";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -117,18 +117,8 @@ const Contact = () => {
             <div className="grid gap-3 sm:grid-cols-2">
               <Button
                 size="lg"
-                className="w-full"
-                onClick={() =>
-                  window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer")
-                }
-              >
-                <MessageCircle className="h-4 w-4" />
-                Atendimento automatizado ({siteConfig.channels.automated.providerName})
-              </Button>
-              <Button
-                size="lg"
                 variant="success"
-                className="w-full"
+                className="w-full sm:col-span-2"
                 onClick={() => window.open(siteConfig.channels.whatsapp.url, "_blank", "noopener,noreferrer")}
               >
                 <Phone className="h-4 w-4" />
@@ -143,7 +133,26 @@ const Contact = () => {
               Envie sua mensagem
             </h3>
 
-            {isSubmitted ? (
+            {!siteConfig.channels.formspree.enabled ? (
+              <div className="space-y-5 py-12 text-center">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-sm border border-border-strong bg-primary/10">
+                  <Mail className="h-6 w-6 text-primary" />
+                </span>
+                <h4 className="font-display text-xl font-semibold text-card-foreground">
+                  Formulário temporariamente indisponível
+                </h4>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Para falar com o escritório, utilize o WhatsApp de contato humano ou o e-mail profissional.
+                </p>
+                <a
+                  href={siteConfig.channels.email.url}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  <Mail className="h-4 w-4" />
+                  {siteConfig.channels.email.address}
+                </a>
+              </div>
+            ) : isSubmitted ? (
               <div className="space-y-5 py-14 text-center">
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-sm border border-border-strong bg-success/10">
                   <CheckCircle className="h-6 w-6 text-success" />

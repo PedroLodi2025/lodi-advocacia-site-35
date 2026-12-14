@@ -21,7 +21,9 @@ describe("S4 — Conteúdo institucional e canais", () => {
   it("centraliza os canais humanos, automatizados e o endpoint do formulário", () => {
     assert.strictEqual(siteConfig.channels.whatsapp.url, "https://wa.me/5519999391285");
     assert.strictEqual(siteConfig.channels.email.address, "pedro.lodi@lodiadvocacia.com.br");
+    assert.strictEqual(siteConfig.channels.automated.enabled, false);
     assert.strictEqual(siteConfig.channels.automated.provider, "chatvolt");
+    assert.strictEqual(siteConfig.channels.formspree.enabled, false);
     assert.strictEqual(siteConfig.channels.formspree.endpoint, "https://formspree.io/f/xdkdkevp");
     assert.deepStrictEqual(siteConfig.channels.socialNetworks, []);
   });
@@ -129,6 +131,24 @@ describe("S4 — Conteúdo institucional e canais", () => {
         assert.strictEqual(source.includes(phrase), false, `${relativeFile} mantém ${phrase}`);
       }
     }
+  });
+
+  it("exige autorização explícita antes de carregar o vídeo externo", () => {
+    const hero = fs.readFileSync(path.join(root, "client/src/components/Hero.tsx"), "utf8");
+
+    assert.match(hero, /useState\(false\)/);
+    assert.match(hero, /hasVideoConsent \?/);
+    assert.match(hero, /\/placeholder\.svg/);
+    assert.match(hero, /Autorizar e carregar vídeo/);
+    assert.match(siteConfig.video.youtubeEmbedUrl, /^https:\/\/www\.youtube-nocookie\.com\/embed\//);
+  });
+
+  it("mantém a política pública sem linguagem interna ou provisória", () => {
+    const privacy = fs.readFileSync(path.join(root, "client/src/pages/Privacy.tsx"), "utf8");
+
+    assert.doesNotMatch(privacy, /Versão para validação|código do site|publicação definitiva|permanece pendente/);
+    assert.match(privacy, /temporariamente indisponíveis/);
+    assert.match(privacy, /não solicita o vídeo ao YouTube/);
   });
 });
 

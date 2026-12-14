@@ -28,103 +28,86 @@ const Privacy = () => {
           </h1>
           <div className="rule-gold mt-6" />
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Esta página descreve os tratamentos de dados pessoais identificados no site da Lodi Advocacia,
-            incluindo os serviços de terceiros atualmente conectados ao frontend.
+            Esta política informa como a Lodi Advocacia trata dados pessoais nos canais disponíveis neste site e
+            como o visitante pode exercer seus direitos.
           </p>
+          <p className="mt-3 text-xs text-muted-foreground">Última atualização: 14 de dezembro de 2026.</p>
         </header>
-
-        <div className="mb-10 rounded-lg border border-border-strong bg-primary/10 p-5 text-sm leading-relaxed text-foreground">
-          <p className="font-semibold">Versão para validação do responsável</p>
-          <p className="mt-2 text-muted-foreground">
-            Os prazos de retenção, a base legal específica de cada operação e a eventual designação formal de
-            encarregado não estão definidos no código do site. Esses pontos devem ser confirmados antes da
-            publicação definitiva desta política.
-          </p>
-        </div>
 
         <div className="space-y-10 text-sm leading-relaxed text-muted-foreground">
           <section>
             <h2 className="text-2xl text-foreground">1. Quem trata os dados</h2>
             <p className="mt-4">
-              O site identifica como responsável pelo atendimento a {siteConfig.brand.name}, representada por{" "}
-              {siteConfig.brand.lawyer}, {siteConfig.brand.oab}, com sede em {siteConfig.brand.headquarters}.
-              Para assuntos de privacidade, o canal atualmente indicado é o e-mail{" "}
+              O responsável pelo atendimento é a {siteConfig.brand.name}, representada por {siteConfig.brand.lawyer},
+              {" "}{siteConfig.brand.oab}, com sede em {siteConfig.brand.headquarters}. O canal de contato para
+              assuntos de privacidade é o e-mail{" "}
               <a className="text-primary underline-offset-4 hover:underline" href={siteConfig.channels.email.url}>
                 {siteConfig.channels.email.address}
               </a>
-              . A confirmação do responsável formal por solicitações de titulares permanece pendente.
+              .
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl text-foreground">2. Dados e finalidades identificados</h2>
+            <h2 className="text-2xl text-foreground">2. Canais e finalidades</h2>
             <ul className="mt-4 space-y-3">
               <li className="flex gap-3">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  <strong className="text-foreground">Formulário de contato:</strong> nome, e-mail, WhatsApp
-                  opcional e mensagem são enviados ao Formspree para receber e responder ao contato iniciado
-                  pelo visitante.
+                  <strong className="text-foreground">WhatsApp:</strong> ao escolher o contato humano, o visitante
+                  é direcionado ao WhatsApp e decide quais informações compartilhar para receber atendimento.
                 </span>
               </li>
               <li className="flex gap-3">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  <strong className="text-foreground">WhatsApp:</strong> ao escolher esse canal, o visitante é
-                  direcionado ao serviço da Meta e decide quais dados compartilhar na conversa.
+                  <strong className="text-foreground">E-mail:</strong> as informações enviadas voluntariamente ao
+                  endereço profissional são utilizadas para responder ao contato e tratar a solicitação apresentada.
                 </span>
               </li>
               <li className="flex gap-3">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  <strong className="text-foreground">Atendimento automatizado:</strong> o Chatvolt é um canal
-                  automatizado separado do contato humano. As informações digitadas nele podem ser tratadas pelo
-                  provedor para viabilizar a conversa; seus prazos e condições devem ser conferidos pelo
-                  responsável antes da publicação final.
+                  <strong className="text-foreground">Formulário e atendimento automatizado:</strong> esses canais
+                  estão temporariamente indisponíveis. O site não encaminha dados ao Formspree ou ao Chatvolt enquanto
+                  permanecerem desativados.
                 </span>
               </li>
               <li className="flex gap-3">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  <strong className="text-foreground">Firebase:</strong> o código utiliza Firebase Authentication
-                  para o acesso administrativo e Firestore para a leitura e administração de artigos. O formulário
-                  público não envia seus dados ao Firebase no fluxo identificado.
+                  <strong className="text-foreground">Conteúdo e administração:</strong> o site utiliza serviços do
+                  Firebase para disponibilizar conteúdo e permitir o acesso administrativo autorizado.
                 </span>
               </li>
               <li className="flex gap-3">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  <strong className="text-foreground">YouTube:</strong> o vídeo institucional é incorporado por
-                  iframe. O carregamento pode envolver requisições e tecnologias do Google/YouTube, conforme as
-                  configurações do navegador e do serviço.
+                  <strong className="text-foreground">Vídeo institucional:</strong> o vídeo do YouTube somente é
+                  carregado depois que o visitante seleciona “Autorizar e carregar vídeo”. Antes dessa ação, o site
+                  exibe um marcador local e não solicita o vídeo ao YouTube.
                 </span>
               </li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-2xl text-foreground">3. Compartilhamento com terceiros</h2>
+            <h2 className="text-2xl text-foreground">3. Compartilhamento</h2>
             <p className="mt-4">
-              O compartilhamento decorre da escolha do canal ou do carregamento do recurso correspondente: os dados
-              do formulário são encaminhados ao Formspree; as conversas iniciadas no WhatsApp seguem para a Meta;
-              as mensagens no Chatvolt seguem para o provedor do atendimento automatizado; e o vídeo é carregado a
-              partir do YouTube. O Firebase opera os recursos administrativos descritos acima. As políticas e os
-              locais de tratamento desses fornecedores devem ser confirmados pelo responsável.
+              Os dados são compartilhados com o provedor do canal escolhido pelo visitante. Conversas iniciadas no
+              WhatsApp seguem para a Meta, e o vídeo autorizado é carregado pelo YouTube/Google. O e-mail é tratado
+              pelos serviços necessários à entrega da mensagem. Os canais Formspree e Chatvolt permanecem desativados
+              e, por isso, não recebem dados por este site.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl text-foreground">4. Bases legais, retenção e segurança</h2>
+            <h2 className="text-2xl text-foreground">4. Segurança e tecnologias de terceiros</h2>
             <p className="mt-4">
-              O site não afirma nesta versão uma base legal ou prazo de retenção específico que não tenha sido
-              confirmado pelo responsável. A definição deverá considerar a finalidade de cada fluxo, os pedidos do
-              titular, obrigações legais e o uso efetivo dos serviços contratados.
-            </p>
-            <p className="mt-4">
-              Não foram identificados no repositório scripts próprios de publicidade, analytics ou rastreamento. O
-              iframe do YouTube e os serviços externos podem utilizar tecnologias próprias, e o site atualmente não
-              implementa um banner de consentimento para esses recursos. A necessidade e o desenho de um mecanismo de
-              consentimento devem ser avaliados antes da publicação definitiva.
+              O site não utiliza ferramentas próprias de publicidade, analytics ou rastreamento identificadas nesta
+              política. Serviços externos podem aplicar suas próprias tecnologias quando o visitante escolhe acessá-los
+              ou autoriza seu carregamento. O visitante deve consultar as políticas desses serviços para conhecer suas
+              práticas específicas.
             </p>
           </section>
 
@@ -132,25 +115,26 @@ const Privacy = () => {
             <h2 className="text-2xl text-foreground">5. Direitos dos titulares</h2>
             <p className="mt-4">
               O titular pode solicitar confirmação da existência de tratamento, acesso, correção, anonimização,
-              bloqueio, eliminação, portabilidade, informação sobre compartilhamentos e demais direitos aplicáveis
-              pela LGPD. O pedido pode ser encaminhado ao e-mail{" "}
+              bloqueio, eliminação, portabilidade, informação sobre compartilhamentos e demais direitos previstos na
+              LGPD. O pedido pode ser encaminhado ao e-mail{" "}
               <a className="text-primary underline-offset-4 hover:underline" href={siteConfig.channels.email.url}>
                 {siteConfig.channels.email.address}
               </a>
-              . A resposta observará a legislação e os procedimentos que forem confirmados pelo responsável.
+              .
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl text-foreground">6. Atualizações e contato</h2>
+            <h2 className="text-2xl text-foreground">6. Contato e atualizações</h2>
             <p className="mt-4">
-              Esta política poderá ser atualizada quando os serviços, os fluxos do site ou as orientações aplicáveis
-              mudarem. Para contato geral, utilize o e-mail profissional ou o WhatsApp humano identificado no site.
+              Para contato geral, utilize o e-mail profissional ou o WhatsApp humano identificado no site. Esta
+              política poderá ser atualizada quando houver mudança nos canais, nos fluxos de atendimento ou na
+              legislação aplicável.
             </p>
             <div className="mt-6 flex flex-col gap-3 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-start">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <div>
-                <p className="font-semibold text-foreground">Canais atualmente configurados</p>
+                <p className="font-semibold text-foreground">Canais de contato</p>
                 <p className="mt-1">
                   E-mail: {siteConfig.channels.email.address} · WhatsApp: {siteConfig.channels.whatsapp.display}
                 </p>

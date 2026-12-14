@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Check, MessageCircle, Scale, Shield, Users, Home } from "lucide-react";
-import { siteConfig } from "@/lib/siteConfig";
+import { Check, Scale, Shield, Users, Home } from "lucide-react";
 
 const Rights = () => {
   const rights = [
@@ -101,14 +100,6 @@ const Rights = () => {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button size="lg" onClick={scrollToContact}>
               Fale com o escritório
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer")}
-            >
-              <MessageCircle className="h-4 w-4" />
-              Atendimento automatizado ({siteConfig.channels.automated.providerName})
             </Button>
           </div>
         </div>

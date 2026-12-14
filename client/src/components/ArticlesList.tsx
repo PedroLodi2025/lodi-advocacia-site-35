@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Calendar, ImageOff, MessageCircle, Scale } from "lucide-react";
+import { ArrowUpRight, Calendar, ImageOff, Scale } from "lucide-react";
 import { getArticles, type Article } from "@/lib/articles";
 import { isUnavailableLegalAreaUrl, siteConfig } from "@/lib/siteConfig";
 
@@ -168,14 +168,6 @@ const ArticlesList = () => {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button size="lg" onClick={scrollToContact}>
               Entrar em contato
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer")}
-            >
-              <MessageCircle className="h-4 w-4" />
-              Atendimento automatizado ({siteConfig.channels.automated.providerName})
             </Button>
           </div>
         </div>

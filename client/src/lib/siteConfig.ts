@@ -39,12 +39,14 @@ export const siteConfig = {
       url: "mailto:pedro.lodi@lodiadvocacia.com.br",
     },
     automated: {
+      enabled: false,
       label: "Atendimento automatizado",
       provider: "chatvolt" as AutomatedServiceProvider,
       providerName: "Chatvolt",
       url: "https://chatvolt.ai/@assistentelodi",
     },
     formspree: {
+      enabled: false,
       endpoint: "https://formspree.io/f/xdkdkevp",
     },
     socialNetworks: [] as SocialNetwork[],
@@ -86,8 +88,8 @@ export const siteConfig = {
     },
   ] satisfies LegalAreaLink[],
   video: {
-    youtubeEmbedUrl: "https://www.youtube.com/embed/qYafoUPdklQ?si=4hhwuMAHU2xtLSIg",
-    reviewStatus: "pending-owner-review",
+    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/qYafoUPdklQ?si=4hhwuMAHU2xtLSIg",
+    reviewStatus: "consent-required",
   },
 } as const;
 

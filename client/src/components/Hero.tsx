@@ -1,14 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MessageCircle, Scale, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Scale, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
 const Hero = () => {
+  const [hasVideoConsent, setHasVideoConsent] = useState(false);
+
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const openChatvolt = () => {
-    window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer");
   };
 
   const metrics = [
@@ -76,10 +75,6 @@ const Hero = () => {
                 Fale com o escritório
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button size="lg" variant="outline" onClick={openChatvolt} type="button">
-                <MessageCircle className="h-4 w-4" />
-                Atendimento automatizado ({siteConfig.channels.automated.providerName})
-              </Button>
             </div>
 
             <dl className="grid grid-cols-3 gap-4 border-t border-border pt-8 lg:max-w-lg">
@@ -101,14 +96,29 @@ const Hero = () => {
           <div className="animate-fade-in relative">
             <div className="panel overflow-hidden p-2.5 shadow-lg lg:p-3">
               <div className="relative aspect-video overflow-hidden rounded-sm bg-muted">
-                <iframe
-                  className="absolute inset-0 h-full w-full"
-                  src={siteConfig.video.youtubeEmbedUrl}
-                  title="Vídeo institucional — Lodi Advocacia"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
+                {hasVideoConsent ? (
+                  <iframe
+                    className="absolute inset-0 h-full w-full"
+                    src={siteConfig.video.youtubeEmbedUrl}
+                    title="Vídeo institucional — Lodi Advocacia"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <img src="/placeholder.svg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+                    <div className="relative z-10 mx-5 max-w-sm rounded-md border border-border-strong bg-background/95 p-5 text-center shadow-md">
+                      <p className="font-display text-lg font-semibold text-foreground">Vídeo institucional</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        O vídeo será carregado do YouTube somente após sua autorização.
+                      </p>
+                      <Button className="mt-4" type="button" onClick={() => setHasVideoConsent(true)}>
+                        Autorizar e carregar vídeo
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="flex items-start gap-3 px-3 pb-1 pt-4">
@@ -120,7 +130,7 @@ const Hero = () => {
                     Conheça o Dr. Pedro Henrique Monteiro Lodi
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    Vídeo institucional · revisão de conteúdo pendente
+                    Vídeo institucional
                   </p>
                 </div>
               </div>

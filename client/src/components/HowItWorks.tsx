@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { FileCheck, FileText, Gavel, MessageCircle, Search } from "lucide-react";
-import { siteConfig } from "@/lib/siteConfig";
 
 const HowItWorks = () => {
   const steps = [
@@ -9,7 +8,7 @@ const HowItWorks = () => {
       number: "01",
       title: "Contato pelo site ou WhatsApp",
       description:
-        "Use o formulário, o WhatsApp ou o atendimento automatizado para apresentar sua dúvida e indicar o canal de retorno.",
+        "Use o WhatsApp de contato humano ou o e-mail profissional para apresentar sua dúvida e indicar o canal de retorno.",
     },
     {
       icon: FileText,
@@ -44,8 +43,6 @@ const HowItWorks = () => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-
-  const openChat = () => window.open(siteConfig.channels.automated.url, "_blank", "noopener,noreferrer");
 
   return (
     <section className="section-y border-y border-border bg-card/40">
@@ -105,10 +102,6 @@ const HowItWorks = () => {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button size="lg" onClick={scrollToContact}>
               Fale com o escritório
-            </Button>
-            <Button size="lg" variant="outline" onClick={openChat}>
-              <MessageCircle className="h-4 w-4" />
-              Atendimento automatizado ({siteConfig.channels.automated.providerName})
             </Button>
           </div>
         </div>
