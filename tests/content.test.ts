@@ -28,7 +28,7 @@ describe("S4 — Conteúdo institucional e canais", () => {
     assert.deepStrictEqual(siteConfig.channels.socialNetworks, []);
   });
 
-  it("preserva os quatro subdomínios apenas como configuração futura", () => {
+  it("preserva os quatro subdomínios e mantém a página previdenciária no domínio principal", () => {
     assert.deepStrictEqual(
       siteConfig.legalAreas.map(({ futureUrl, internalSection, available }) => ({
         futureUrl,
@@ -56,6 +56,11 @@ describe("S4 — Conteúdo institucional e canais", () => {
           internalSection: "rights",
           available: false,
         },
+        {
+          futureUrl: "https://lodiadvocacia.com.br/servicos/previdenciario",
+          internalSection: "rights",
+          available: false,
+        },
       ],
     );
   });
@@ -63,6 +68,7 @@ describe("S4 — Conteúdo institucional e canais", () => {
   it("identifica links históricos dos subdomínios sem alterar seus valores", () => {
     assert.strictEqual(isUnavailableLegalAreaUrl("https://bancos.lodiadvocacia.com.br/artigo"), true);
     assert.strictEqual(isUnavailableLegalAreaUrl("https://familia.lodiadvocacia.com.br"), true);
+    assert.strictEqual(isUnavailableLegalAreaUrl("https://lodiadvocacia.com.br/servicos/previdenciario"), false);
     assert.strictEqual(isUnavailableLegalAreaUrl("https://exemplo.test/artigo"), false);
     assert.strictEqual(isUnavailableLegalAreaUrl("not-a-url"), false);
     assert.strictEqual(isUnavailableLegalAreaUrl(null), false);

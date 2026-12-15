@@ -17,11 +17,14 @@ export interface Article {
   user_id: string;
   title: string;
   description: string;
+  slug?: string;
+  summary?: string;
   category: string;
   date: string;
   button_text: string;
   url?: string;
   image_url?: string;
+  image_alt?: string;
   created_at?: any;
   updated_at?: any;
 }
@@ -59,11 +62,14 @@ export const getArticles = async (): Promise<Article[]> => {
         user_id: data.user_id || '',
         title: data.title || '',
         description: data.description || '',
+        slug: data.slug || undefined,
+        summary: data.summary || data.description || '',
         category: data.category || '',
         date: data.date || new Date().toISOString().split('T')[0],
         button_text: data.button_text || 'Saiba mais',
         url: data.url || '',
         image_url: data.image_url || '',
+        image_alt: data.image_alt || '',
         created_at: data.created_at,
         updated_at: data.updated_at
       } as Article);

@@ -8,6 +8,9 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import AdminPanel from "./pages/AdminPanel";
 import Privacy from "./pages/Privacy";
+import LaborPage from "./pages/LaborPage";
+import LegalPageLayout from "@/components/legal/LegalPageLayout";
+import { bankingPage, consumerPage, familyPage, previdenciarioPage } from "@/lib/legalPages";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -22,6 +25,19 @@ const App = () => (
           {() => <ProtectedRoute component={AdminPanel} />}
         </Route>
         <Route path="/privacidade" component={Privacy} />
+        <Route path="/servicos/trabalhista" component={LaborPage} />
+        <Route path="/servicos/bancario">
+          {() => <LegalPageLayout page={bankingPage} />}
+        </Route>
+        <Route path="/servicos/familia">
+          {() => <LegalPageLayout page={familyPage} />}
+        </Route>
+        <Route path="/servicos/consumidor">
+          {() => <LegalPageLayout page={consumerPage} />}
+        </Route>
+        <Route path="/servicos/previdenciario">
+          {() => <LegalPageLayout page={previdenciarioPage} />}
+        </Route>
         <Route>
           <NotFound />
         </Route>

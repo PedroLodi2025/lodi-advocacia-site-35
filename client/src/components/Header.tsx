@@ -52,9 +52,22 @@ const Header = () => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (window.location.pathname !== "/") {
+      window.location.assign(`/#${sectionId}`);
     }
     setIsMenuOpen(false);
     setIsServicesOpen(false);
+  };
+
+  const navigateToService = (service: (typeof services)[number]) => {
+    if (service.route) {
+      setIsMenuOpen(false);
+      setIsServicesOpen(false);
+      setLocation(service.route);
+      return;
+    }
+
+    scrollToSection(service.internalSection);
   };
 
   const handleLoginRedirect = () => {
@@ -152,7 +165,7 @@ const Header = () => {
                       key={service.key}
                       type="button"
                       className="flex w-full items-center justify-between rounded-sm px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
-                      onClick={() => scrollToSection(service.internalSection)}
+                      onClick={() => navigateToService(service)}
                     >
                       {service.label}
                       <ChevronDown className="h-3.5 w-3.5 -rotate-90 opacity-50" />
@@ -257,7 +270,7 @@ const Header = () => {
                 <li key={service.key}>
                   <button
                     type="button"
-                    onClick={() => scrollToSection(service.internalSection)}
+                    onClick={() => navigateToService(service)}
                     className="block w-full rounded-sm px-3 py-3 text-left text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
                   >
                     {service.label}

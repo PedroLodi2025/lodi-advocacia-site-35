@@ -11,6 +11,7 @@ export interface LegalAreaLink {
   futureUrl: string;
   internalSection: "rights";
   available: false;
+  route?: string;
 }
 
 export const siteConfig = {
@@ -64,6 +65,7 @@ export const siteConfig = {
       futureUrl: "https://bancos.lodiadvocacia.com.br",
       internalSection: "rights",
       available: false,
+      route: "/servicos/bancario",
     },
     {
       key: "labor",
@@ -71,6 +73,7 @@ export const siteConfig = {
       futureUrl: "https://trabalhista.lodiadvocacia.com.br",
       internalSection: "rights",
       available: false,
+      route: "/servicos/trabalhista",
     },
     {
       key: "family",
@@ -78,6 +81,7 @@ export const siteConfig = {
       futureUrl: "https://familia.lodiadvocacia.com.br",
       internalSection: "rights",
       available: false,
+      route: "/servicos/familia",
     },
     {
       key: "consumer",
@@ -85,6 +89,15 @@ export const siteConfig = {
       futureUrl: "https://consumidor.lodiadvocacia.com.br",
       internalSection: "rights",
       available: false,
+      route: "/servicos/consumidor",
+    },
+    {
+      key: "previdenciario",
+      label: "Direito Previdenciário",
+      futureUrl: "https://lodiadvocacia.com.br/servicos/previdenciario",
+      internalSection: "rights",
+      available: false,
+      route: "/servicos/previdenciario",
     },
   ] satisfies LegalAreaLink[],
   video: {
@@ -93,7 +106,11 @@ export const siteConfig = {
   },
 } as const;
 
-const unavailableHosts = new Set(siteConfig.legalAreas.map(({ futureUrl }) => new URL(futureUrl).host));
+const unavailableHosts = new Set(
+  siteConfig.legalAreas
+    .map(({ futureUrl }) => new URL(futureUrl).host)
+    .filter((host) => host !== 'lodiadvocacia.com.br'),
+);
 
 /**
  * Historical articles keep their Firestore URLs untouched. This predicate only

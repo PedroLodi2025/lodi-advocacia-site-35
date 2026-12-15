@@ -29,11 +29,11 @@ const Footer = () => {
             </div>
 
             <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Advocacia em Direito Bancário, Direito do Trabalho, Direito de Família e Direito do Consumidor,
+              Exercício da Advocacía nas àreas do Direito Bancário, Direito do Trabalho, Direito de Família, Direito do Consumidor e Direito Previdenciário,
               com comunicação ética, clara e responsável.
             </p>
 
-            <p className="mt-5 border-l-2 border-primary/60 pl-4 font-display text-base italic text-primary">
+            <p className="mt-5 border-l-2 border-primary/60 pl-4 font-display text-lg italic text-primary">
               “Atuação ética, clara e responsável na defesa dos direitos dos cidadãos.”
             </p>
           </div>
