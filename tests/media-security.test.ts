@@ -35,4 +35,19 @@ describe('S5-B — guardas estáticas de segurança do Worker', () => {
     assert.doesNotMatch(workerSource, /from\s+['"]node:/);
     assert.doesNotMatch(workerSource, /\b(process|Buffer|require)\b/);
   });
+
+  it('isola a configuração local da configuração de produção', () => {
+    const localConfig = fs.readFileSync(path.join(root, 'worker', 'wrangler.example.toml'), 'utf8');
+    const productionConfig = fs.readFileSync(path.join(root, 'worker', 'wrangler.production.toml'), 'utf8');
+    assert.match(localConfig, /MEDIA_API_ENABLED\s*=\s*"false"/);
+    assert.match(localConfig, /bucket_name\s*=\s*"lodiadvocacia-media-local"/);
+    assert.doesNotMatch(localConfig, /lodiadvocacia-media"/);
+    assert.match(productionConfig, /workers_dev\s*=\s*false/);
+    assert.match(productionConfig, /preview_urls\s*=\s*false/);
+    assert.match(productionConfig, /MEDIA_API_ENABLED\s*=\s*"true"/);
+    assert.match(productionConfig, /ALLOWED_ORIGINS\s*=\s*"https:\/\/lodiadvocacia\.com\.br,https:\/\/www\.lodiadvocacia\.com\.br"/);
+    assert.match(productionConfig, /pattern\s*=\s*"media\.lodiadvocacia\.com\.br"/);
+    assert.match(productionConfig, /custom_domain\s*=\s*true/);
+    assert.match(productionConfig, /bucket_name\s*=\s*"lodiadvocacia-media"/);
+  });
 });

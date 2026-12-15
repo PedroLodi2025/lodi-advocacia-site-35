@@ -1,0 +1,24 @@
+name = "lodiadvocacia-media-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-14"
+
+# Production-only configuration. Keep this file separate from the local R2 setup.
+# The custom domain is created/updated only by an explicitly approved deploy.
+workers_dev = false
+preview_urls = false
+
+[vars]
+MEDIA_API_ENABLED = "true"
+FIREBASE_PROJECT_ID = "lodiadvocacia-79fd5"
+ALLOWED_ORIGINS = "https://lodiadvocacia.com.br,https://www.lodiadvocacia.com.br"
+ADMIN_EMERGENCY_BLOCK_UIDS = ""
+UPLOAD_RATE_LIMIT = "20"
+UPLOAD_RATE_WINDOW_SECONDS = "60"
+
+[[routes]]
+pattern = "media.lodiadvocacia.com.br"
+custom_domain = true
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "lodiadvocacia-media"
