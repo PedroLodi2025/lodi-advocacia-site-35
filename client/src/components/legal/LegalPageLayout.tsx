@@ -42,6 +42,8 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
 
     document.title = page.seo.title;
 
+    const socialImage = new URL(page.image.src, window.location.origin).href;
+
     const cleanupMeta = [
       setMeta('meta[name="description"]', 'name', page.seo.description),
       setMeta('meta[name="robots"]', 'name', 'index,follow'),
@@ -50,9 +52,13 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
       setMeta('meta[property="og:description"]', 'property', page.seo.description),
       setMeta('meta[property="og:locale"]', 'property', 'pt_BR'),
       setMeta('meta[property="og:url"]', 'property', new URL(page.seo.canonicalPath, window.location.origin).href),
+      setMeta('meta[property="og:image"]', 'property', socialImage),
+      setMeta('meta[property="og:image:alt"]', 'property', page.image.alt),
       setMeta('meta[name="twitter:card"]', 'name', 'summary_large_image'),
       setMeta('meta[name="twitter:title"]', 'name', page.seo.title),
       setMeta('meta[name="twitter:description"]', 'name', page.seo.description),
+      setMeta('meta[name="twitter:image"]', 'name', socialImage),
+      setMeta('meta[name="twitter:image:alt"]', 'name', page.image.alt),
     ];
 
     canonical.rel = 'canonical';
@@ -65,7 +71,7 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
       if (previousCanonical) document.head.appendChild(previousCanonical);
       cleanupMeta.forEach((cleanup) => cleanup());
     };
-  }, [page.seo.description, page.seo.title, page.seo.canonicalPath]);
+  }, [page.image.alt, page.image.src, page.seo.description, page.seo.title, page.seo.canonicalPath]);
 
   return (
     <div className="legal-page">
@@ -84,11 +90,41 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
               aria-label={page.image.alt}
             />
             <div className="legal-page__hero-shade" aria-hidden="true" />
-            <div className="legal-page__hero-title-content">
-              <h1 id="legal-page-title">{page.title}</h1>
+            <div
+              className={[
+                'legal-page__hero-title-content',
+                page.heroTitleLines && page.heroTitleLines.length >= 3 ? 'legal-page__hero-title-content--three-lines' : '',
+              ].filter(Boolean).join(' ')}
+            >
+              <h1 id="legal-page-title">
+                {page.heroTitleLines?.map((line) => <span className="legal-page__hero-title-line" key={line}>{line}</span>) ?? page.title}
+              </h1>
             </div>
           </div>
         </section>
+
+        {page.navigation ? (
+          <nav className="legal-page__context-nav" aria-label="Navegação contextual">
+            <a href={page.navigation.home.href}>{page.navigation.home.label}</a>
+            <span aria-hidden="true">/</span>
+            <a href={page.navigation.parent.href}>{page.navigation.parent.label}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{page.title}</span>
+          </nav>
+        ) : null}
+
+        {page.featuredTopic ? (
+          <aside className="legal-page__topic-callout" aria-label="Conteúdo temático relacionado">
+            <div>
+              <p className="legal-page__eyebrow">Leitura temática</p>
+              <h2>{page.featuredTopic.label}</h2>
+              <p>{page.featuredTopic.description}</p>
+            </div>
+            <a className="legal-page__gold-link" href={page.featuredTopic.href}>
+              Acessar orientação
+            </a>
+          </aside>
+        ) : null}
 
         <div id="conteudo-juridico" className="legal-page__content-shell">
           {page.sections.map((section, index) => {
@@ -140,6 +176,14 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
             );
           })}
 
+          {page.sectionAction ? (
+            <div className="legal-page__section-action">
+              <a className="legal-page__section-action-link" href={page.sectionAction.href}>
+                {page.sectionAction.label}
+              </a>
+            </div>
+          ) : null}
+
           {page.relatedArticleCategory ? (
             <section className="legal-page__section" aria-label="Leitura complementar">
               <div className="legal-page__related">
@@ -150,6 +194,7 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
                   category={page.relatedArticleCategory}
                   includeArticleIds={page.relatedArticleIds}
                   excludeArticleIds={page.excludedRelatedArticleIds}
+                  showEmptySlots={page.kind !== 'topic'}
                 />
               </div>
             </section>

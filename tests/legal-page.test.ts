@@ -3,12 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  autisticBpcPage,
+  bankingAccountBlockPage,
   bankingPage,
   consumerPage,
+  financingReviewPage,
   familyPage,
   historicalArticleEditorialMap,
   laborPage,
   previdenciarioPage,
+  workplaceHarassmentPage,
 } from '../client/src/lib/legalPages';
 import { siteConfig } from '../client/src/lib/siteConfig';
 
@@ -123,6 +127,8 @@ describe('S6-C1 — página piloto trabalhista', () => {
     assert.match(layout, /LegalPageLayout/);
     assert.match(layout, /RelatedArticles/);
     assert.match(layout, /meta\[name="description"\]/);
+    assert.match(layout, /meta\[property="og:image"\]/);
+    assert.match(layout, /meta\[name="twitter:image"\]/);
     assert.match(stylesheet, /\.legal-page/);
     assert.match(stylesheet, /#faf9f6/);
     assert.match(stylesheet, /#efeae2/);
@@ -131,6 +137,10 @@ describe('S6-C1 — página piloto trabalhista', () => {
     assert.match(layout, /SourceIcon/);
     assert.match(stylesheet, /legal-page__split/);
     assert.match(stylesheet, /legal-page__source-icon/);
+    assert.match(stylesheet, /hero-title-content--three-lines/);
+    assert.match(stylesheet, /overflow-wrap: anywhere/);
+    assert.match(stylesheet, /white-space: normal/);
+    assert.doesNotMatch(stylesheet, /legal-page__source > span:nth-child\(2\)[\s\S]*white-space: nowrap/);
     assert.doesNotMatch(layout, />Conteúdos relacionados</);
     assert.match(related, /Novo artigo em breve/);
     assert.doesNotMatch(layout, /slug permanente|registro histórico/i);
@@ -140,4 +150,159 @@ describe('S6-C1 — página piloto trabalhista', () => {
 
 test('S6-C1 — o teste da página piloto é executável pelo Node test runner', () => {
   assert.ok(true);
+});
+
+describe('S6-C4-A — página temática bancária piloto', () => {
+  it('define a rota temática, o vínculo com Direito Bancário e SEO individual', () => {
+    assert.equal(bankingAccountBlockPage.kind, 'topic');
+    assert.equal(bankingAccountBlockPage.slug, 'servicos/bancario/bloqueio-de-contas');
+    assert.equal(bankingAccountBlockPage.parentService, '/servicos/bancario');
+    assert.equal(bankingAccountBlockPage.seo.canonicalPath, '/servicos/bancario/bloqueio-de-contas');
+    assert.equal(bankingAccountBlockPage.navigation?.parent.href, '/servicos/bancario');
+    assert.equal(bankingAccountBlockPage.navigation?.home.href, '/');
+  });
+
+  it('reutiliza o banner bancário e estrutura editorial sem ativos novos', () => {
+    assert.equal(bankingAccountBlockPage.image.src, bankingPage.image.src);
+    assert.deepEqual(bankingAccountBlockPage.heroTitleLines, ['Bloqueio e Penhora', 'de Contas Bancárias']);
+    assert.equal(bankingAccountBlockPage.sections.length, 3);
+    assert.equal(bankingAccountBlockPage.sections.filter((section) => section.image).length, 3);
+    assert.equal(bankingAccountBlockPage.faq.length, 4);
+    assert.match(bankingAccountBlockPage.title, /Bloqueio e Penhora de Contas Bancárias/);
+    assert.ok(bankingAccountBlockPage.sections.some((section) => /impenhor/i.test(`${section.eyebrow} ${section.heading}`)));
+    assert.equal(bankingAccountBlockPage.sectionAction?.href, '#atendimento');
+  });
+
+  it('usa imagens editoriais exclusivas da página temática com marca d’água', () => {
+    const expectedAssets = [
+      'bloqueio-valores.webp',
+      'analise-extratos-decisoes.webp',
+      'origem-recursos-bloqueados.webp',
+    ];
+    const assetDirectory = path.join(root, 'client/public/images/legal/topics/bancario');
+    const documentation = fs.readFileSync(path.join(root, 'docs/S6-C4-A-pagina-tematica-piloto.md'), 'utf8');
+
+    assert.deepEqual(fs.readdirSync(assetDirectory).sort(), expectedAssets.sort());
+    assert.ok(bankingAccountBlockPage.sections.every((section) => section.image?.src.includes('/topics/bancario/')));
+    assert.match(documentation, /marca d[’']água/i);
+    assert.match(documentation, /1200 × 800/);
+  });
+
+  it('fundamenta o conteúdo em fontes oficiais e preserva o artigo histórico', () => {
+    const urls = bankingAccountBlockPage.sources.map((source) => source.url);
+    assert.ok(urls.some((url) => url.includes('planalto.gov.br') && url.includes('l13105')));
+    assert.ok(urls.some((url) => url.includes('cnj.jus.br') && /sisbajud/i.test(url)));
+    assert.ok(urls.some((url) => url.includes('stj.jus.br')));
+    assert.deepEqual(bankingAccountBlockPage.relatedArticleIds, [historicalArticleEditorialMap.bankingIllegalBlock]);
+  });
+
+  it('registra a referência contextual na página bancária e a rota no aplicativo', () => {
+    const app = fs.readFileSync(path.join(root, 'client/src/App.tsx'), 'utf8');
+    const layout = fs.readFileSync(path.join(root, 'client/src/components/legal/LegalPageLayout.tsx'), 'utf8');
+    const related = fs.readFileSync(path.join(root, 'client/src/components/legal/RelatedArticles.tsx'), 'utf8');
+
+    assert.equal(bankingPage.featuredTopic?.href, '/servicos/bancario/bloqueio-de-contas');
+    assert.match(app, /path="\/servicos\/bancario\/bloqueio-de-contas"/);
+    assert.match(app, /bankingAccountBlockPage/);
+    assert.match(layout, /context-nav/);
+    assert.match(layout, /featuredTopic/);
+    assert.match(layout, /section-action/);
+    assert.match(related, /showEmptySlots/);
+  });
+});
+
+describe('S6-C4-B — páginas temáticas adicionais', () => {
+  const pages = [workplaceHarassmentPage, financingReviewPage, autisticBpcPage];
+
+  it('define as três rotas temáticas com vínculo hierárquico e SEO individual', () => {
+    assert.deepEqual(
+      pages.map((page) => ({
+        slug: page.slug,
+        kind: page.kind,
+        parentService: page.parentService,
+        canonicalPath: page.seo.canonicalPath,
+      })),
+      [
+        {
+          slug: 'servicos/trabalhista/assedio-moral',
+          kind: 'topic',
+          parentService: '/servicos/trabalhista',
+          canonicalPath: '/servicos/trabalhista/assedio-moral',
+        },
+        {
+          slug: 'servicos/consumidor/revisao-de-financiamentos',
+          kind: 'topic',
+          parentService: '/servicos/consumidor',
+          canonicalPath: '/servicos/consumidor/revisao-de-financiamentos',
+        },
+        {
+          slug: 'servicos/previdenciario/bpc-loas-autismo',
+          kind: 'topic',
+          parentService: '/servicos/previdenciario',
+          canonicalPath: '/servicos/previdenciario/bpc-loas-autismo',
+        },
+      ],
+    );
+    assert.deepEqual(financingReviewPage.heroTitleLines, ['Revisão de', 'Financiamentos', 'Bancários']);
+
+    for (const page of pages) {
+      assert.equal(page.navigation?.home.href, '/');
+      assert.equal(page.navigation?.parent.href, page.parentService);
+      assert.equal(page.sectionAction?.href, '#atendimento');
+      assert.notEqual(page.seo.canonicalPath, page.parentService);
+    }
+  });
+
+  it('cobre os três blocos editoriais, FAQ, fontes oficiais e imagens exclusivas', () => {
+    const expectedSources = [
+      ['planalto.gov.br', 'tst.jus.br', 'gov.br/trabalho-e-emprego'],
+      ['planalto.gov.br', 'stj.jus.br', 'bcb.gov.br'],
+      ['planalto.gov.br', 'gov.br/inss'],
+    ];
+
+    pages.forEach((page, index) => {
+      assert.equal(page.sections.length, 3);
+      assert.equal(page.sections.filter((section) => section.image).length, 3);
+      assert.equal(page.faq.length, 4);
+      assert.ok(page.sections.every((section) => section.image?.src.includes('/images/legal/topics/')));
+      assert.ok(expectedSources[index].every((domain) => page.sources.some((source) => source.url.includes(domain))));
+      assert.ok(page.sections.every((section) => section.paragraphs.join(' ').length > 120));
+    });
+  });
+
+  it('mantém artigos históricos e não cria referência circular nas páginas temáticas', () => {
+    assert.deepEqual(autisticBpcPage.relatedArticleIds, [historicalArticleEditorialMap.bpcAutisticBenefit]);
+    assert.equal(workplaceHarassmentPage.relatedArticleIds, undefined);
+    assert.equal(financingReviewPage.relatedArticleIds, undefined);
+
+    for (const page of pages) {
+      assert.notEqual(page.relatedArticleIds?.includes(page.slug), true);
+      assert.notEqual(page.featuredTopic?.href, `/${page.slug}`);
+    }
+  });
+
+  it('registra as rotas, referências contextuais e nove ativos locais sem alterar o Firestore', () => {
+    const app = fs.readFileSync(path.join(root, 'client/src/App.tsx'), 'utf8');
+    const legalPages = fs.readFileSync(path.join(root, 'client/src/lib/legalPages.ts'), 'utf8');
+    const expectedRoutes = [
+      '/servicos/trabalhista/assedio-moral',
+      '/servicos/consumidor/revisao-de-financiamentos',
+      '/servicos/previdenciario/bpc-loas-autismo',
+    ];
+
+    for (const route of expectedRoutes) {
+      assert.match(app, new RegExp(`path="${route.replaceAll('/', '\\/')}"`));
+      assert.match(legalPages, new RegExp(route.replaceAll('/', '\\/')));
+    }
+
+    const assetDirectory = path.join(root, 'client/public/images/legal/topics');
+    const assets = ['trabalhista', 'consumidor', 'previdenciario'].flatMap((area) => {
+      const directory = path.join(assetDirectory, area);
+      return fs.readdirSync(directory).filter((file) => file.endsWith('.webp')).map((file) => path.join(directory, file));
+    });
+    assert.equal(assets.length, 9);
+    assert.ok(assets.every((asset) => fs.statSync(asset).size > 1000));
+    assert.match(legalPages, /historicalArticleEditorialMap\.bpcAutisticBenefit/);
+    assert.match(legalPages, /Não criar links circulares|relatedArticleIds/);
+  });
 });

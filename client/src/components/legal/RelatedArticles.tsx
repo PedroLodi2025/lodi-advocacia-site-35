@@ -5,10 +5,16 @@ interface RelatedArticlesProps {
   category: string;
   includeArticleIds?: string[];
   excludeArticleIds?: string[];
+  showEmptySlots?: boolean;
 }
 
 /** Exibe até três artigos públicos, mantendo espaços editoriais para futuras publicações. */
-const RelatedArticles = ({ category, includeArticleIds = [], excludeArticleIds = [] }: RelatedArticlesProps) => {
+const RelatedArticles = ({
+  category,
+  includeArticleIds = [],
+  excludeArticleIds = [],
+  showEmptySlots = true,
+}: RelatedArticlesProps) => {
   const [articles, setArticles] = useState<Article[]>([]);
 
   useEffect(() => {
@@ -37,7 +43,11 @@ const RelatedArticles = ({ category, includeArticleIds = [], excludeArticleIds =
     };
   }, [category, excludeArticleIds, includeArticleIds]);
 
-  const slots = Array.from({ length: 3 }, (_, index) => articles[index] ?? null);
+  if (!showEmptySlots && articles.length === 0) return null;
+
+  const slots = showEmptySlots
+    ? Array.from({ length: 3 }, (_, index) => articles[index] ?? null)
+    : articles;
 
   return (
     <div className="legal-page__related-grid" aria-label="Leitura complementar">

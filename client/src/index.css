@@ -127,12 +127,12 @@
     --duration-slow: 420ms;
 
     /* fundo da seção Hero — opacidade da imagem de fundo (Deusa Dourada) */
-    --hero-bg-opacity: 0.25;
+    --hero-bg-opacity: 0.34;
   }
 
   @media (max-width: 767px) {
     :root {
-      --hero-bg-opacity: 0.15;
+      --hero-bg-opacity: 0.22;
     }
   }
 }

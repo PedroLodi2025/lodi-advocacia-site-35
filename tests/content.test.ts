@@ -156,6 +156,18 @@ describe("S4 — Conteúdo institucional e canais", () => {
     assert.match(privacy, /temporariamente indisponíveis/);
     assert.match(privacy, /não solicita o vídeo ao YouTube/);
   });
+
+  it("moderniza o cabeçalho sem substituir a marca oficial nem as rotas existentes", () => {
+    const header = fs.readFileSync(path.join(root, "client/src/components/Header.tsx"), "utf8");
+
+    assert.match(header, /lodi-logo-transparent\.png/);
+    assert.match(header, /themis-header\.webp/);
+    assert.match(header, /Navegação principal/);
+    assert.match(header, /handleAdminRedirect/);
+    assert.match(header, /h-24/);
+    assert.match(header, /lg:h-16/);
+    assert.equal(fs.existsSync(path.join(root, "client/public/images/themis-header.webp")), true);
+  });
 });
 
 test("o provider automatizado está preparado para substituição futura sem trocar componentes", () => {

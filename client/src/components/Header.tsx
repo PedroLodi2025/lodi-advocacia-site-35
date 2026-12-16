@@ -83,14 +83,38 @@ const Header = () => {
   return (
     <header
       className={[
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ease-institutional",
+        "fixed inset-x-0 top-0 z-50 overflow-visible border-b transition-colors duration-300 ease-institutional",
         isScrolled
-          ? "border-border bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
-          : "border-transparent bg-background/60 backdrop-blur-sm",
+          ? "border-primary/35 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75"
+          : "border-primary/25 bg-background/82 backdrop-blur-sm",
       ].join(" ")}
     >
-      <div className="container">
-        <div className="flex h-20 items-center justify-between gap-4">
+      {/* Elemento visual decorativo inspirado no cabeçalho institucional aprovado.
+          A imagem não contém navegação nem texto e não substitui o logotipo oficial. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
+        <div className="absolute -right-16 -top-16 h-44 w-80 rounded-full bg-primary/15 blur-3xl lg:-right-24 lg:-top-24 lg:h-64 lg:w-[28rem]" />
+        <div
+          className="absolute right-0 top-0 h-28 w-28 opacity-55 sm:h-36 sm:w-36 lg:h-52 lg:w-52 lg:opacity-85"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent 0%, black 42%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 42%, black 100%)',
+          }}
+        >
+          <img
+            src="/images/themis-header.webp"
+            alt=""
+            className="h-full w-full object-contain object-center"
+            width={800}
+            height={800}
+          />
+          <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background via-background/55 to-transparent" />
+        </div>
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/65 to-transparent" />
+      </div>
+
+      <div className="container relative z-10">
+        <div className="flex h-24 items-center justify-between gap-4">
           {/* Marca */}
           <button
             type="button"
@@ -103,13 +127,13 @@ const Header = () => {
               alt="Lodi Advocacia"
               width={330}
               height={403}
-              className="h-11 w-auto shrink-0 transition-transform duration-300 ease-institutional group-hover:scale-[1.03] lg:h-14"
+              className="h-12 w-auto shrink-0 transition-transform duration-300 ease-institutional group-hover:scale-[1.03] lg:h-16"
             />
             <span className="hidden flex-col leading-tight sm:flex">
-              <span className="font-display text-lg font-semibold tracking-tight text-foreground lg:text-xl">
+              <span className="font-display text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
                 {siteConfig.brand.lawyer}
               </span>
-              <span className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 {siteConfig.brand.oab}
               </span>
             </span>
@@ -130,7 +154,7 @@ const Header = () => {
             >
               <button
                 type="button"
-                className="group flex items-center gap-1.5 rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 ease-institutional hover:text-foreground"
+                className="group flex items-center gap-1.5 rounded-sm px-4 py-3 text-base font-medium text-muted-foreground transition-colors duration-200 ease-institutional hover:text-foreground"
                 aria-expanded={isServicesOpen}
                 onClick={() => setIsServicesOpen((open) => !open)}
               >
@@ -164,7 +188,7 @@ const Header = () => {
                     <button
                       key={service.key}
                       type="button"
-                      className="flex w-full items-center justify-between rounded-sm px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
+                      className="flex w-full items-center justify-between rounded-sm px-3 py-3 text-left text-base text-muted-foreground transition-colors duration-200 ease-institutional hover:bg-primary/10 hover:text-primary"
                       onClick={() => navigateToService(service)}
                     >
                       {service.label}
@@ -234,14 +258,14 @@ const Header = () => {
             : "invisible h-0 overflow-hidden border-t border-transparent",
         ].join(" ")}
       >
-        <nav className="container max-h-[calc(100dvh-5rem)] overflow-y-auto py-5" aria-label="Navegação móvel">
+        <nav className="container max-h-[calc(100dvh-6rem)] overflow-y-auto py-5" aria-label="Navegação móvel">
           <div className="mb-4 flex items-center gap-3 border-b border-border pb-4 text-left">
-            <img src={LOGO_SRC} alt="" width={330} height={403} className="h-12 w-auto" />
+            <img src={LOGO_SRC} alt="" width={330} height={403} className="h-14 w-auto" />
             <span className="flex flex-col leading-tight">
-              <span className="font-display text-base font-semibold text-foreground">
+              <span className="font-display text-lg font-semibold text-foreground">
                 {siteConfig.brand.lawyer}
               </span>
-              <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 {siteConfig.brand.name} · {siteConfig.brand.oab}
               </span>
             </span>

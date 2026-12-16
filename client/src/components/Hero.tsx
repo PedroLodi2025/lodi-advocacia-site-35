@@ -93,7 +93,7 @@ const Hero = () => {
           </div>
 
           {/* Vídeo institucional */}
-          <div className="animate-fade-in relative">
+          <div className="animate-fade-in relative lg:translate-x-12">
             <div className="panel overflow-hidden p-2.5 shadow-lg lg:p-3">
               <div className="relative aspect-video overflow-hidden rounded-sm bg-muted">
                 {hasVideoConsent ? (
