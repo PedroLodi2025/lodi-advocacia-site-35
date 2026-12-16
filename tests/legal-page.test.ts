@@ -141,8 +141,8 @@ describe('S6-C1 — página piloto trabalhista', () => {
     assert.match(stylesheet, /overflow-wrap: anywhere/);
     assert.match(stylesheet, /white-space: normal/);
     assert.doesNotMatch(stylesheet, /legal-page__source > span:nth-child\(2\)[\s\S]*white-space: nowrap/);
-    assert.doesNotMatch(layout, />Conteúdos relacionados</);
-    assert.match(related, /Novo artigo em breve/);
+    assert.doesNotMatch(layout, /featuredTopic|Leitura temática|Conteúdos relacionados/);
+    assert.doesNotMatch(related, /showEmptySlots|Novo artigo em breve|placeholder/);
     assert.doesNotMatch(layout, /slug permanente|registro histórico/i);
     assert.doesNotMatch(related, /slug permanente|registro histórico/i);
   });
@@ -201,13 +201,14 @@ describe('S6-C4-A — página temática bancária piloto', () => {
     const layout = fs.readFileSync(path.join(root, 'client/src/components/legal/LegalPageLayout.tsx'), 'utf8');
     const related = fs.readFileSync(path.join(root, 'client/src/components/legal/RelatedArticles.tsx'), 'utf8');
 
-    assert.equal(bankingPage.featuredTopic?.href, '/servicos/bancario/bloqueio-de-contas');
+    for (const page of [laborPage, bankingPage, familyPage, consumerPage, previdenciarioPage]) {
+      assert.equal('featuredTopic' in page, false);
+    }
     assert.match(app, /path="\/servicos\/bancario\/bloqueio-de-contas"/);
     assert.match(app, /bankingAccountBlockPage/);
     assert.match(layout, /context-nav/);
-    assert.match(layout, /featuredTopic/);
     assert.match(layout, /section-action/);
-    assert.match(related, /showEmptySlots/);
+    assert.doesNotMatch(related, /showEmptySlots/);
   });
 });
 
@@ -277,7 +278,7 @@ describe('S6-C4-B — páginas temáticas adicionais', () => {
 
     for (const page of pages) {
       assert.notEqual(page.relatedArticleIds?.includes(page.slug), true);
-      assert.notEqual(page.featuredTopic?.href, `/${page.slug}`);
+      assert.equal('featuredTopic' in page, false);
     }
   });
 

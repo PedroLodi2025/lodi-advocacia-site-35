@@ -49,11 +49,6 @@ export interface LegalPageModel {
     home: LegalPageNavigationLink;
     parent: LegalPageNavigationLink;
   };
-  featuredTopic?: {
-    label: string;
-    href: string;
-    description: string;
-  };
   sectionAction?: {
     label: string;
     href: string;
@@ -158,12 +153,6 @@ export const laborPage: LegalPageModel = {
     },
   ],
   relatedArticleCategory: 'Direito do Trabalho',
-  featuredTopic: {
-    label: 'Assédio Moral no Trabalho',
-    href: '/servicos/trabalhista/assedio-moral',
-    description:
-      'Entenda sinais de possíveis condutas abusivas, a importância do contexto e os documentos que podem ajudar na orientação inicial.',
-  },
   sources: [
     {
       label: 'Consolidação das Leis do Trabalho — Planalto',
@@ -279,12 +268,6 @@ export const bankingPage: LegalPageModel = {
   ],
   relatedArticleCategory: 'Direito Bancário',
   relatedArticleIds: [historicalArticleEditorialMap.bankingIllegalBlock],
-  featuredTopic: {
-    label: 'Bloqueio e Penhora de Contas Bancárias',
-    href: '/servicos/bancario/bloqueio-de-contas',
-    description:
-      'Leia uma orientação introdutória sobre bloqueios judiciais, valores protegidos e documentos que podem ajudar na análise do caso concreto.',
-  },
   sources: [
     {
       label: 'Código de Processo Civil — Planalto',
@@ -1001,12 +984,6 @@ export const consumerPage: LegalPageModel = {
     },
   ],
   relatedArticleCategory: 'Direito do Consumidor',
-  featuredTopic: {
-    label: 'Revisão de Financiamentos Bancários',
-    href: '/servicos/consumidor/revisao-de-financiamentos',
-    description:
-      'Confira pontos de atenção em contratos, juros, encargos, CET e documentos financeiros, sem conclusão automática sobre abusividade.',
-  },
   sources: [
     {
       label: 'Código de Defesa do Consumidor — Planalto',
@@ -1119,12 +1096,6 @@ export const previdenciarioPage: LegalPageModel = {
   ],
   relatedArticleCategory: 'Direito Previdenciário',
   relatedArticleIds: [historicalArticleEditorialMap.bpcAutisticBenefit],
-  featuredTopic: {
-    label: 'BPC/LOAS para Pessoas Autistas',
-    href: '/servicos/previdenciario/bpc-loas-autismo',
-    description:
-      'Leia uma orientação introdutória sobre benefício assistencial, requisitos legais e documentação para avaliação individual.',
-  },
   sources: [
     {
       label: 'Informações e serviços do INSS',

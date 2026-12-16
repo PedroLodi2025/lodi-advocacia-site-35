@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
 import { getArticles, type Article } from '@/lib/articles';
+import { resolveEditorialArticleDestination, getEditorialArticleRoute } from '@/lib/editorialRouting';
 
 interface RelatedArticlesProps {
   category: string;
   includeArticleIds?: string[];
   excludeArticleIds?: string[];
-  showEmptySlots?: boolean;
+  currentRoute?: string;
 }
 
-/** Exibe até três artigos públicos, mantendo espaços editoriais para futuras publicações. */
+/** Exibe somente artigos públicos com destino válido, sem autorreferência ou cards vazios. */
 const RelatedArticles = ({
   category,
   includeArticleIds = [],
   excludeArticleIds = [],
-  showEmptySlots = true,
+  currentRoute,
 }: RelatedArticlesProps) => {
   const [articles, setArticles] = useState<Article[]>([]);
 
@@ -28,45 +29,54 @@ const RelatedArticles = ({
       const excluded = new Set(excludeArticleIds);
       const matches = items.filter((article) => {
         if (excluded.has(article.id)) return false;
+        if (currentRoute && getEditorialArticleRoute(article.id) === currentRoute) return false;
         return article.category.trim().toLocaleLowerCase('pt-BR') === normalizedCategory || included.has(article.id);
       });
-      setArticles(
-        [
-          ...matches.filter((article) => included.has(article.id)),
-          ...matches.filter((article) => !included.has(article.id)),
-        ].slice(0, 3),
-      );
+      setArticles([
+        ...matches.filter((article) => included.has(article.id)),
+        ...matches.filter((article) => !included.has(article.id)),
+      ].filter((article) => resolveEditorialArticleDestination(article)).slice(0, 3));
     });
 
     return () => {
       active = false;
     };
-  }, [category, excludeArticleIds, includeArticleIds]);
+  }, [category, currentRoute, excludeArticleIds, includeArticleIds]);
 
-  if (!showEmptySlots && articles.length === 0) return null;
-
-  const slots = showEmptySlots
-    ? Array.from({ length: 3 }, (_, index) => articles[index] ?? null)
-    : articles;
+  if (articles.length === 0) return null;
 
   return (
-    <div className="legal-page__related-grid" aria-label="Leitura complementar">
-      {slots.map((article, index) => article ? (
-        <article className="legal-page__related-card" key={article.id}>
-          {article.image_url ? (
-            <img src={article.image_url} alt={article.image_alt || article.title} loading="lazy" width="640" height="360" />
-          ) : null}
-          <h3>{article.title}</h3>
-          <p>{article.description}</p>
-        </article>
-      ) : (
-        <article className="legal-page__related-card legal-page__related-card--placeholder" key={`placeholder-${index}`}>
-          <div className="legal-page__related-placeholder-media" aria-hidden="true">
-            <span>Novo artigo em breve</span>
-          </div>
-        </article>
-      ))}
-    </div>
+    <section className="legal-page__section" aria-label="Leitura complementar">
+      <div className="legal-page__related">
+        <header className="legal-page__section-header">
+          <p className="legal-page__eyebrow" style={{ color: 'var(--legal-gold-dark)' }}>Leitura complementar</p>
+        </header>
+        <div className="legal-page__related-grid">
+          {articles.map((article) => {
+            const destination = resolveEditorialArticleDestination(article);
+            if (!destination) return null;
+
+            return (
+              <article className="legal-page__related-card" key={article.id}>
+                <a
+                  href={destination.href}
+                  target={destination.external ? '_blank' : undefined}
+                  rel={destination.external ? 'noopener noreferrer' : undefined}
+                  className="legal-page__related-link"
+                  aria-label={`Ler artigo: ${article.title}`}
+                >
+                  {article.image_url ? (
+                    <img src={article.image_url} alt={article.image_alt || article.title} loading="lazy" width="640" height="360" />
+                  ) : null}
+                  <h3>{article.title}</h3>
+                  <p>{article.description}</p>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 

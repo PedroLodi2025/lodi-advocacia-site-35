@@ -113,19 +113,6 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
           </nav>
         ) : null}
 
-        {page.featuredTopic ? (
-          <aside className="legal-page__topic-callout" aria-label="Conteúdo temático relacionado">
-            <div>
-              <p className="legal-page__eyebrow">Leitura temática</p>
-              <h2>{page.featuredTopic.label}</h2>
-              <p>{page.featuredTopic.description}</p>
-            </div>
-            <a className="legal-page__gold-link" href={page.featuredTopic.href}>
-              Acessar orientação
-            </a>
-          </aside>
-        ) : null}
-
         <div id="conteudo-juridico" className="legal-page__content-shell">
           {page.sections.map((section, index) => {
             const sectionLabel = section.eyebrow ?? (index === 0 ? 'Orientação geral' : 'Direitos e situações');
@@ -185,19 +172,12 @@ const LegalPageLayout = ({ page }: LegalPageLayoutProps) => {
           ) : null}
 
           {page.relatedArticleCategory ? (
-            <section className="legal-page__section" aria-label="Leitura complementar">
-              <div className="legal-page__related">
-                <header className="legal-page__section-header">
-                  <p className="legal-page__eyebrow" style={{ color: 'var(--legal-gold-dark)' }}>Leitura complementar</p>
-                </header>
-                <RelatedArticles
-                  category={page.relatedArticleCategory}
-                  includeArticleIds={page.relatedArticleIds}
-                  excludeArticleIds={page.excludedRelatedArticleIds}
-                  showEmptySlots={page.kind !== 'topic'}
-                />
-              </div>
-            </section>
+            <RelatedArticles
+              category={page.relatedArticleCategory}
+              includeArticleIds={page.relatedArticleIds}
+              excludeArticleIds={page.excludedRelatedArticleIds}
+              currentRoute={page.seo.canonicalPath}
+            />
           ) : null}
 
           <section className="legal-page__section legal-page__section--beige legal-page__section--faq" aria-labelledby="legal-faq-title">

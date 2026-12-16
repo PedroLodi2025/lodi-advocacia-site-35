@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Calendar, ImageOff, Scale } from "lucide-react";
 import { getArticles, type Article } from "@/lib/articles";
-import { isUnavailableLegalAreaUrl, siteConfig } from "@/lib/siteConfig";
+import { resolveEditorialArticleDestination } from "@/lib/editorialRouting";
 
 /**
  * Área de mídia padronizada: altura fixa, imagem em `object-cover` e queda
@@ -55,14 +55,6 @@ const ArticlesList = () => {
     }
   };
 
-  const handleButtonClick = (article: Article) => {
-    if (article.url && !isUnavailableLegalAreaUrl(article.url)) {
-      window.open(article.url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -109,50 +101,67 @@ const ArticlesList = () => {
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (
-              <article
-                key={article.id}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 ease-institutional hover:-translate-y-1 hover:border-border-strong hover:shadow-md"
-              >
-                <ArticleMedia src={article.image_url || undefined} alt={article.title} />
+              (() => {
+                const destination = resolveEditorialArticleDestination(article);
+                const href = destination?.href;
+                const card = (
+                  <>
+                    <ArticleMedia src={article.image_url || undefined} alt={article.title} />
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="mb-4 flex items-center justify-between gap-3">
+                        <Badge
+                          variant="outline"
+                          className="rounded-sm border-border-strong bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-primary"
+                        >
+                          {article.category}
+                        </Badge>
+                        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {formatDate(article.date)}
+                        </span>
+                      </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <Badge
-                      variant="outline"
-                      className="rounded-sm border-border-strong bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-primary"
-                    >
-                      {article.category}
-                    </Badge>
-                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {formatDate(article.date)}
-                    </span>
-                  </div>
+                      <h3 className="font-display text-xl font-semibold leading-snug text-card-foreground transition-colors duration-300 ease-institutional group-hover:text-primary">
+                        {article.title}
+                      </h3>
 
-                  <h3 className="font-display text-xl font-semibold leading-snug text-card-foreground transition-colors duration-300 ease-institutional group-hover:text-primary">
-                    {article.title}
-                  </h3>
+                      <p className="mt-3 mb-5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                        {article.description}
+                      </p>
 
-                  <p className="mt-3 mb-5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {article.description}
-                  </p>
+                      {href ? (
+                        <span className="mt-auto flex w-full items-center justify-between rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-foreground transition-colors group-hover:border-primary group-hover:text-primary">
+                          {article.button_text}
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-institutional group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      ) : (
+                        <p className="mt-auto border-t border-border pt-4 text-xs text-muted-foreground">
+                          Link externo temporariamente indisponível.
+                        </p>
+                      )}
+                    </div>
+                  </>
+                );
 
-                  {article.url && isUnavailableLegalAreaUrl(article.url) ? (
-                    <p className="mt-auto border-t border-border pt-4 text-xs text-muted-foreground">
-                      Link externo temporariamente indisponível.
-                    </p>
-                  ) : (
-                    <Button
-                      variant="outline"
-                      className="mt-auto w-full justify-between"
-                      onClick={() => handleButtonClick(article)}
-                    >
-                      {article.button_text}
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-institutional group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Button>
-                  )}
-                </div>
-              </article>
+                return href ? (
+                  <a
+                    key={article.id}
+                    href={href}
+                    target={destination?.external ? '_blank' : undefined}
+                    rel={destination?.external ? 'noopener noreferrer' : undefined}
+                    className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 ease-institutional hover:-translate-y-1 hover:border-border-strong hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    {card}
+                  </a>
+                ) : (
+                  <article
+                    key={article.id}
+                    className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm"
+                  >
+                    {card}
+                  </article>
+                );
+              })()
             ))}
           </div>
         )}
